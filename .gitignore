@@ -1,0 +1,15 @@
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Maven et bases H2
+target/
+donnees/
+*.mv.db
+*.trace.db
+
+
+
+# Système
+.DS_Store

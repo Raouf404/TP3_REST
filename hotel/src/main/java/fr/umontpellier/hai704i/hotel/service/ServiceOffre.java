@@ -7,6 +7,9 @@ import org.springframework.stereotype.Service;
 
 import fr.umontpellier.hai704i.hotel.depot.OffreDepot;
 import fr.umontpellier.hai704i.hotel.domaine.Offre;
+import fr.umontpellier.hai704i.hotel.domaine.exceptions.CriteresInvalides;
+import fr.umontpellier.hai704i.hotel.domaine.exceptions.Introuvable;
+
 
 @Service
 public class ServiceOffre {
@@ -18,6 +21,8 @@ public class ServiceOffre {
     }
 
     public List<Offre> rechercher(String ville, LocalDate arrivee, LocalDate depart, Integer personnes) {
+
+        verifierCriteres(ville, arrivee, depart, personnes);
         return depot.rechercher(ville, arrivee, depart, personnes);
     }
 
@@ -31,4 +36,20 @@ public class ServiceOffre {
         return depot.photo(id)
                 .orElseThrow(() -> new Introuvable("l'offre " + id + " n'a pas de photo"));
     }
+
+    private void verifierCriteres(String ville, LocalDate arrivee, LocalDate depart, Integer personnes) {
+        if (ville == null || ville.isBlank()) {
+            throw new CriteresInvalides("La ville est obligatoire");
+        }
+        if (arrivee == null || depart == null) {
+            throw new CriteresInvalides("Les dates d'arrivée et de départ sont obligatoires");
+        }
+        if (!arrivee.isBefore(depart)) {
+            throw new CriteresInvalides("La date de départ doit être après la date d'arrivée");
+        }
+        if (personnes == null || personnes < 1) {
+            throw new CriteresInvalides("Il faut au moins une personne");
+        }
+    }
+
 }

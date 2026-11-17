@@ -1,0 +1,9 @@
+$ curl -i -X POST -H Content-Type: application/json -d {"offreId": http://localhost:8080/api/v1/reservations
+
+HTTP/1.1 400 
+Content-Type: application/problem+json
+Transfer-Encoding: chunked
+Date: Tue, 17 Nov 2026 09:33:44 GMT
+Connection: close
+
+{"detail":"Le corps de la requête n'est pas un JSON lisible","instance":"/api/v1/reservations","status":400,"title":"Corps illisible","type":"https://hai704i.umontpellier.fr/probleme/corps-illisible"}

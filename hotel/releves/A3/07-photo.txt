@@ -1,0 +1,9 @@
+$ curl -i -o /dev/null -D - http://localhost:8080/api/v1/offres/1/photo
+
+HTTP/1.1 200 
+ETag: "378bc9674561933439f310f21252d2ed"
+Content-Type: image/jpeg
+Content-Length: 64064
+Date: Tue, 17 Nov 2026 09:33:44 GMT
+
+

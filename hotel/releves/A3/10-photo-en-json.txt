@@ -1,0 +1,9 @@
+$ curl -i -H Accept: application/json http://localhost:8080/api/v1/offres/1/photo
+
+HTTP/1.1 406 
+Accept: image/jpeg
+Content-Type: application/problem+json
+Transfer-Encoding: chunked
+Date: Tue, 17 Nov 2026 09:33:44 GMT
+
+{"detail":"Cette ressource n'existe dans aucun des formats indiqués par l'en-tête Accept","instance":"/api/v1/offres/1/photo","status":406,"title":"Format non disponible","type":"https://hai704i.umontpellier.fr/probleme/format-non-disponible"}

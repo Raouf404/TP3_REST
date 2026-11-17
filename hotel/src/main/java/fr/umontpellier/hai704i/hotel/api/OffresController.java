@@ -19,6 +19,7 @@ import fr.umontpellier.hai704i.hotel.api.vue.OffreVue;
 import fr.umontpellier.hai704i.hotel.api.vue.PageVue;
 import fr.umontpellier.hai704i.hotel.domaine.Offre;
 import fr.umontpellier.hai704i.hotel.service.ServiceOffre;
+import fr.umontpellier.hai704i.hotel.domaine.exceptions.CriteresInvalides;
 
 @RestController
 @RequestMapping("/api/v1/offres")
@@ -44,6 +45,9 @@ public class OffresController {
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "20") int taille) {
 
+        if (page < 0 || taille < 1 || taille > 100) {
+            throw new CriteresInvalides("page doit être positif ou nul, et taille comprise entre 1 et 100");
+        }
         List<Offre> trouvees = service.rechercher(ville, arrivee, depart, personnes);
         String base = base();
         int debut = Math.min(page * taille, trouvees.size());

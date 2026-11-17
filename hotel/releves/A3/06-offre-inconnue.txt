@@ -1,0 +1,8 @@
+$ curl -i http://localhost:8080/api/v1/offres/999
+
+HTTP/1.1 404 
+Content-Type: application/problem+json
+Transfer-Encoding: chunked
+Date: Tue, 17 Nov 2026 09:33:44 GMT
+
+{"detail":"aucune offre d'identifiant 999","instance":"/api/v1/offres/999","status":404,"title":"Ressource inconnue","type":"https://hai704i.umontpellier.fr/probleme/ressource-inconnue"}
