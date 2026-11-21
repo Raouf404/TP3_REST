@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Vérifie les codes de l'étape A3 et enregistre chaque échange dans releves/A3/.
 # À lancer sur un hôtel qui vient de (re)démarrer.
-# Usage : bash verifier-A3.sh 8080     (mettre le port affiché au démarrage)
+# Usage : bash verifierA3.sh 8080    (mettre le port affiché au démarrage)
 
 PORT=${1:-8080}
 H=http://localhost:$PORT
@@ -12,7 +12,11 @@ ok=0; ko=0
 
 test_code() {   # test_code <attendu> <fichier> <arguments curl...>
   local attendu=$1 nom=$2 fichier=releves/A3/$2; shift 2
-  { echo "\$ curl -i $*"; echo; curl -s -i "$@"; echo; } > "$fichier"
+  local cmd="curl -i" a
+  for a in "$@"; do   # met entre apostrophes ce que le shell interpréterait (&, ?, espaces, JSON)
+    case $a in *[!A-Za-z0-9_./:=-]*) cmd+=" '$a'" ;; *) cmd+=" $a" ;; esac
+  done
+  { echo "\$ $cmd"; echo; curl -s -i "$@"; echo; } > "$fichier"
   local obtenu=$(grep -m1 -o 'HTTP/[0-9.]* [0-9]*' "$fichier" | awk '{print $2}')
   local format=""
   if [ "$attendu" -ge 400 ] && ! grep -qi '^content-type: application/problem+json' "$fichier"; then
@@ -27,10 +31,11 @@ test_code() {   # test_code <attendu> <fichier> <arguments curl...>
 
 echo "== Recherche et consultation =="
 test_code 200 01-recherche.txt          "$H/api/v1/offres?$Q"
-test_code 400 02-sans-ville.txt         "$H/api/v1/offres?arrivee=2026-12-05&depart=2026-12-08"
+test_code 200 02-sans-filtre.txt        "$H/api/v1/offres"
 test_code 400 03-dates-inversees.txt    "$H/api/v1/offres?ville=Montpellier&arrivee=2026-12-08&depart=2026-12-05&personnes=2"
 test_code 400 04-date-illisible.txt     "$H/api/v1/offres?ville=Montpellier&arrivee=pas-une-date&depart=2026-12-08&personnes=2"
 test_code 400 05-page-negative.txt      "$H/api/v1/offres?$Q&page=-1"
+test_code 400 22-personnes-zero.txt     "$H/api/v1/offres?ville=Montpellier&personnes=0"
 test_code 404 06-offre-inconnue.txt     "$H/api/v1/offres/999"
 test_code 200 07-photo.txt              -o /dev/null -D - "$H/api/v1/offres/1/photo"
 test_code 404 08-sans-photo.txt         "$H/api/v1/offres/4/photo"

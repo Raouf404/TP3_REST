@@ -37,17 +37,15 @@ public class ServiceOffre {
                 .orElseThrow(() -> new Introuvable("l'offre " + id + " n'a pas de photo"));
     }
 
+    /** Les filtres sont facultatifs (collection filtrable) ; seuls des filtres incohérents sont refusés. */
     private void verifierCriteres(String ville, LocalDate arrivee, LocalDate depart, Integer personnes) {
-        if (ville == null || ville.isBlank()) {
-            throw new CriteresInvalides("La ville est obligatoire");
+        if (ville != null && ville.isBlank()) {
+            throw new CriteresInvalides("La ville, si elle est indiquée, ne peut pas être vide");
         }
-        if (arrivee == null || depart == null) {
-            throw new CriteresInvalides("Les dates d'arrivée et de départ sont obligatoires");
-        }
-        if (!arrivee.isBefore(depart)) {
+        if (arrivee != null && depart != null && !arrivee.isBefore(depart)) {
             throw new CriteresInvalides("La date de départ doit être après la date d'arrivée");
         }
-        if (personnes == null || personnes < 1) {
+        if (personnes != null && personnes < 1) {
             throw new CriteresInvalides("Il faut au moins une personne");
         }
     }

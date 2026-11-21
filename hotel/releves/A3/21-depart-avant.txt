@@ -1,8 +1,8 @@
-$ curl -i -X POST -H Content-Type: application/json -d {"offreId":"1","client":"Grace Hopper","arrivee":"2026-12-14","depart":"2026-12-12"} http://localhost:8080/api/v1/reservations
+$ curl -i -X POST -H 'Content-Type: application/json' -d '{"offreId":"1","client":"Grace Hopper","arrivee":"2026-12-14","depart":"2026-12-12"}' http://localhost:8080/api/v1/reservations
 
 HTTP/1.1 422 
 Content-Type: application/problem+json
 Transfer-Encoding: chunked
-Date: Tue, 17 Nov 2026 09:33:44 GMT
+Date: Sat, 21 Nov 2026 19:03:19 GMT
 
 {"detail":"La date de départ doit être après la date d'arrivée","instance":"/api/v1/reservations","status":422,"title":"Demande invalide","type":"https://hai704i.umontpellier.fr/probleme/demande-invalide"}

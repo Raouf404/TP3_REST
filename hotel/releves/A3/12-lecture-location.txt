@@ -1,8 +1,8 @@
-$ curl -i http://localhost:8080/api/v1/reservations/R-C1A9C9E7
+$ curl -i http://localhost:8080/api/v1/reservations/R-01367850
 
 HTTP/1.1 200 
 Content-Type: application/json
 Content-Length: 219
-Date: Tue, 17 Nov 2026 09:33:44 GMT
+Date: Sat, 21 Nov 2026 19:03:19 GMT
 
-{"reference":"R-C1A9C9E7","offreId":"1","client":"Ada Lovelace","arrivee":"2026-12-05","depart":"2026-12-08","self":"http://localhost:8080/api/v1/reservations/R-C1A9C9E7","offre":"http://localhost:8080/api/v1/offres/1"}
+{"reference":"R-01367850","offreId":"1","client":"Ada Lovelace","arrivee":"2026-12-05","depart":"2026-12-08","self":"http://localhost:8080/api/v1/reservations/R-01367850","offre":"http://localhost:8080/api/v1/offres/1"}

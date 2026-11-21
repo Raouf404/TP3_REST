@@ -1,9 +1,9 @@
-$ curl -i -X POST -H Content-Type: application/json -d {"offreId":"1","client":"Alan Turing","arrivee":"2026-12-08","depart":"2026-12-10"} http://localhost:8080/api/v1/reservations
+$ curl -i -X POST -H 'Content-Type: application/json' -d '{"offreId":"1","client":"Alan Turing","arrivee":"2026-12-08","depart":"2026-12-10"}' http://localhost:8080/api/v1/reservations
 
 HTTP/1.1 201 
-Location: http://localhost:8080/api/v1/reservations/R-67BEF995
+Location: http://localhost:8080/api/v1/reservations/R-3311975A
 Content-Type: application/json
 Transfer-Encoding: chunked
-Date: Tue, 17 Nov 2026 09:33:44 GMT
+Date: Sat, 21 Nov 2026 19:03:19 GMT
 
-{"reference":"R-67BEF995","offreId":"1","client":"Alan Turing","arrivee":"2026-12-08","depart":"2026-12-10","self":"http://localhost:8080/api/v1/reservations/R-67BEF995","offre":"http://localhost:8080/api/v1/offres/1"}
+{"reference":"R-3311975A","offreId":"1","client":"Alan Turing","arrivee":"2026-12-08","depart":"2026-12-10","self":"http://localhost:8080/api/v1/reservations/R-3311975A","offre":"http://localhost:8080/api/v1/offres/1"}

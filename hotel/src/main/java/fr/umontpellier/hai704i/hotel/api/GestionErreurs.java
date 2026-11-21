@@ -19,7 +19,6 @@ import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.HttpMediaTypeNotAcceptableException;
 import org.springframework.web.HttpMediaTypeNotSupportedException;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
-import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import fr.umontpellier.hai704i.hotel.domaine.exceptions.Introuvable;
 import fr.umontpellier.hai704i.hotel.domaine.exceptions.CriteresInvalides;
@@ -106,9 +105,6 @@ public class GestionErreurs extends ResponseEntityExceptionHandler {
         } else if (e instanceof MethodArgumentTypeMismatchException m) {
             completer(p, "parametre-illisible", "Paramètre illisible",
                     "Le paramètre '" + m.getName() + "' a une valeur illisible : " + m.getValue());
-        } else if (e instanceof MissingServletRequestParameterException m) {
-            completer(p, "parametre-manquant", "Paramètre manquant",
-                    "Le paramètre '" + m.getParameterName() + "' est obligatoire");
         } else {
             completer(p, "requete-refusee", "Requête refusée", p.getDetail());
         }
