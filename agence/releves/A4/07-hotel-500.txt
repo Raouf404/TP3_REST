@@ -3,12 +3,12 @@ $ curl -i 'http://localhost:8201/api/v1/offres?ville=Montpellier&arrivee=2026-12
 HTTP/1.1 502 
 Content-Type: application/problem+json
 Transfer-Encoding: chunked
-Date: Mon, 23 Nov 2026 01:32:01 GMT
+Date: Mon, 23 Nov 2026 17:23:59 GMT
 
 {"detail":"hôtel Peyrou : a répondu 500 (Une erreur inattendue s'est produite)","instance":"/api/v1/offres","status":502,"title":"Hôtel indisponible","type":"https://hai704i.umontpellier.fr/probleme/hotel-indisponible","hotel":"Peyrou"}
 
-# durée totale : 0.099552 s
+# durée totale : 0.105250 s
 
 # journal de l'agence :
-WARN 947805 --- [agence] [nio-8201-exec-2] f.u.hai704i.agence.api.GestionErreurs    : hôtel Peyrou : a répondu 500 (Une erreur inattendue s'est produite)
+WARN 168912 --- [agence] [nio-8201-exec-2] f.u.hai704i.agence.api.GestionErreurs    : hôtel Peyrou : a répondu 500 (Une erreur inattendue s'est produite)
 # lignes de pile d'exception dans le journal : 0

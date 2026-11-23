@@ -22,6 +22,8 @@ import org.springframework.web.client.RestClientResponseException;
 
 import fr.umontpellier.hai704i.agence.domaine.Hotel;
 import fr.umontpellier.hai704i.agence.domaine.Offre;
+import fr.umontpellier.hai704i.agence.domaine.Reservation;
+import fr.umontpellier.hai704i.agence.domaine.ResultatReservation;
 import fr.umontpellier.hai704i.agence.domaine.exceptions.HotelEnPanne;
 import fr.umontpellier.hai704i.agence.domaine.exceptions.HotelInjoignable;
 import fr.umontpellier.hai704i.agence.domaine.exceptions.HotelTropLent;
@@ -35,11 +37,13 @@ public class ClientHotel implements Hotel {
 
     private final String nom;
     private final Duration delai;
+    private final String secret;
     private final RestClient client;
 
-    public ClientHotel(RestClient.Builder builder, String nom, String url, Duration delai) {
+    public ClientHotel(RestClient.Builder builder, String nom, String url, Duration delai, String secret) {
         this.nom = nom;
         this.delai = delai;
+        this.secret = secret;
         this.client = builder.clone()
                 .baseUrl(url)
                 .requestFactory(ClientHttpRequestFactoryBuilder.detect()
@@ -84,6 +88,42 @@ public class ClientHotel implements Hotel {
         }
     }
 
+    @Override
+    public ResultatReservation reserver(String offreId, String nomClient, LocalDate arrivee, LocalDate depart,
+                                        String cleIdempotence) {
+        ResponseEntity<ReservationHotel> reponse = appeler(() -> client.post()
+                .uri("/api/v1/reservations")
+                .headers(h -> {
+                    h.setBearerAuth(secret);                              // Authorization: Bearer <secret>
+                    if (cleIdempotence != null && !cleIdempotence.isBlank()) {
+                        h.set("Idempotency-Key", cleIdempotence);         // transmise TELLE QUELLE
+                    }
+                })
+                .contentType(MediaType.APPLICATION_JSON)
+                .accept(MediaType.APPLICATION_JSON)
+                .body(new DemandeHotel(offreId, nomClient, arrivee, depart))
+                .retrieve()
+                .toEntity(ReservationHotel.class));
+
+        int statut = reponse.getStatusCode().value();
+        if ((statut != 201 && statut != 200) || reponse.getBody() == null) {
+            throw new HotelEnPanne(nom, "réponse inattendue " + statut + " à une réservation");
+        }
+        // 201 : l'hôtel a créé. 200 : il a reconnu un réessai et rend la réservation existante.
+        return new ResultatReservation(versDomaine(reponse.getBody()), statut == 201);
+    }
+
+    @Override
+    public Reservation consulterReservation(String reference) {
+        ResponseEntity<ReservationHotel> reponse = appeler(() -> client.get()
+                .uri("/api/v1/reservations/{reference}", reference)
+                .headers(h -> h.setBearerAuth(secret))
+                .accept(MediaType.APPLICATION_JSON)
+                .retrieve()
+                .toEntity(ReservationHotel.class));
+        return versDomaine(verifier(reponse));
+    }
+
     private <T> T verifier(ResponseEntity<T> reponse) {
         if (reponse.getStatusCode().value() != HttpStatus.OK.value()) {
             throw new HotelEnPanne(nom, "statut inattendu " + reponse.getStatusCode().value());
@@ -103,6 +143,11 @@ public class ClientHotel implements Hotel {
             return appel.get();
         } catch (RestClientResponseException e) {
             int statut = e.getStatusCode().value();
+            if (statut == 401 || statut == 403) {
+                // L'hôtel refuse le secret de l'agence : c'est l'agence qui est mal configurée,
+                // pas son client qui doit s'authentifier. On ne relaie pas ce code : ce sera un 502.
+                throw new HotelEnPanne(nom, "identifiants de l'agence refusés (" + statut + ")");
+            }
             if (e.getStatusCode().is5xxServerError()) {
                 throw new HotelEnPanne(nom, "a répondu " + statut + " (" + detail(e) + ")");
             }
@@ -134,6 +179,17 @@ public class ClientHotel implements Hotel {
     private Offre versDomaine(OffreHotel o) {
         return new Offre(o.id(), nom, o.ville(), o.dateArrivee(), o.dateDepart(),
                 o.nbrPersonne(), o.nbrEtoiles(), o.prix(), o.photo());
+    }
+
+    private Reservation versDomaine(ReservationHotel r) {
+        return new Reservation(r.reference(), r.offreId(), nom, r.client(), r.arrivee(), r.depart(), r.statut());
+    }
+
+    record DemandeHotel(String offreId, String client, LocalDate arrivee, LocalDate depart) {
+    }
+
+    record ReservationHotel(String reference, String offreId, String client,
+                            LocalDate arrivee, LocalDate depart, String statut) {
     }
 
     record PageHotel(List<OffreHotel> elements, long total) {

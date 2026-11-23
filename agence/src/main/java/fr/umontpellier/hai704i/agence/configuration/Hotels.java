@@ -17,7 +17,8 @@ public class Hotels {
     Hotel hotel(RestClient.Builder builder,
                 @Value("${agence.hotel.nom}") String nom,
                 @Value("${agence.hotel.url}") String url,
-                @Value("${agence.hotel.delai}") Duration delai) {
-        return new ClientHotel(builder, nom, url, delai);
+                @Value("${agence.hotel.delai}") Duration delai,
+                @Value("${agence.hotel.secret}") String secret) {
+        return new ClientHotel(builder, nom, url, delai, secret);
     }
 }

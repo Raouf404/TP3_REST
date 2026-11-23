@@ -3,9 +3,9 @@ $ curl -i 'http://localhost:8201/api/v1/offres?ville=Montpellier&arrivee=2026-12
 HTTP/1.1 400 
 Content-Type: application/problem+json
 Transfer-Encoding: chunked
-Date: Mon, 23 Nov 2026 01:31:51 GMT
+Date: Mon, 23 Nov 2026 17:23:49 GMT
 Connection: close
 
 {"detail":"La date de départ doit être après la date d'arrivée","instance":"/api/v1/offres","status":400,"title":"Demande refusée par l'hôtel","type":"https://hai704i.umontpellier.fr/probleme/refus-hotel","hotel":"Peyrou"}
 
-# durée totale : 0.008959 s
+# durée totale : 0.010638 s

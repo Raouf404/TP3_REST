@@ -7,6 +7,8 @@ import org.springframework.stereotype.Service;
 
 import fr.umontpellier.hai704i.agence.domaine.Hotel;
 import fr.umontpellier.hai704i.agence.domaine.Offre;
+import fr.umontpellier.hai704i.agence.domaine.Reservation;
+import fr.umontpellier.hai704i.agence.domaine.ResultatReservation;
 import fr.umontpellier.hai704i.agence.domaine.exceptions.OffreIntrouvable;
 
 @Service
@@ -24,5 +26,15 @@ public class ServiceAgence {
 
     public Offre consulter(String id) {
         return hotel.consulter(id).orElseThrow(() -> new OffreIntrouvable(id));
+    }
+
+    /** La clé reçue du client (le comparateur) est transmise TELLE QUELLE à l'hôtel. */
+    public ResultatReservation reserver(String offreId, String client, LocalDate arrivee, LocalDate depart,
+                                        String cleIdempotence) {
+        return hotel.reserver(offreId, client, arrivee, depart, cleIdempotence);
+    }
+
+    public Reservation consulterReservation(String reference) {
+        return hotel.consulterReservation(reference);
     }
 }

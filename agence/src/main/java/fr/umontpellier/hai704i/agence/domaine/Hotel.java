@@ -12,4 +12,10 @@ public interface Hotel {
     List<Offre> rechercher(String ville, LocalDate arrivee, LocalDate depart, Integer personnes);
 
     Optional<Offre> consulter(String id);
+
+    /** Réserve en transmettant la clé d'idempotence telle quelle ; creee = false si l'hôtel a reconnu un réessai. */
+    ResultatReservation reserver(String offreId, String client, LocalDate arrivee, LocalDate depart,
+                                 String cleIdempotence);
+
+    Reservation consulterReservation(String reference);
 }
