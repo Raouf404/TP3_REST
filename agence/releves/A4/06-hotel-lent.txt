@@ -1,0 +1,14 @@
+$ curl -i 'http://localhost:8201/api/v1/offres?ville=Montpellier&arrivee=2026-12-05&depart=2026-12-08&personnes=2'
+
+HTTP/1.1 504 
+Content-Type: application/problem+json
+Transfer-Encoding: chunked
+Date: Mon, 23 Nov 2026 01:31:58 GMT
+
+{"detail":"hôtel Peyrou : pas de réponse en 2000 ms","instance":"/api/v1/offres","status":504,"title":"Hôtel trop lent","type":"https://hai704i.umontpellier.fr/probleme/hotel-trop-lent","hotel":"Peyrou"}
+
+# durée totale : 2.052954 s
+
+# journal de l'agence :
+WARN 947687 --- [agence] [nio-8201-exec-2] f.u.hai704i.agence.api.GestionErreurs    : hôtel Peyrou : pas de réponse en 2000 ms
+# lignes de pile d'exception dans le journal : 0

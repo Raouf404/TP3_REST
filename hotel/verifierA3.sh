@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Vérifie les codes de l'étape A3 et enregistre chaque échange dans releves/A3/.
 # À lancer sur un hôtel qui vient de (re)démarrer.
-# Usage : bash verifierA3.sh 8080    (mettre le port affiché au démarrage)
+# Usage : bash verifierA3.sh 8101    (mettre le port affiché au démarrage)
 
-PORT=${1:-8080}
+PORT=${1:-8101}
 H=http://localhost:$PORT
 J="Content-Type: application/json"
 Q="ville=Montpellier&arrivee=2026-12-05&depart=2026-12-08&personnes=2"
