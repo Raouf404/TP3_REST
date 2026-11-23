@@ -13,4 +13,5 @@ public interface ReservationDepot {
     List<Reservation> pourOffre(String offreId);
 
     Reservation enregistrer(Reservation reservation);
+    Optional<Reservation> parCle(String agence, String cleIdempotence);
 }

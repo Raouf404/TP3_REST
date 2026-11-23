@@ -2,7 +2,7 @@
 # Vérifie les codes de l'étape A3 et enregistre chaque échange dans releves/A3/.
 # À lancer sur un hôtel qui vient de (re)démarrer.
 # Usage : bash verifierA3.sh 8101    (mettre le port affiché au démarrage)
-
+A1="Authorization: Bearer secret-agence-1"
 PORT=${1:-8101}
 H=http://localhost:$PORT
 J="Content-Type: application/json"
@@ -12,6 +12,7 @@ ok=0; ko=0
 
 test_code() {   # test_code <attendu> <fichier> <arguments curl...>
   local attendu=$1 nom=$2 fichier=releves/A3/$2; shift 2
+    case "$*" in *"/api/v1/reservations"*) set -- -H "$A1" "$@" ;; esac
   local cmd="curl -i" a
   for a in "$@"; do   # met entre apostrophes ce que le shell interpréterait (&, ?, espaces, JSON)
     case $a in *[!A-Za-z0-9_./:=-]*) cmd+=" '$a'" ;; *) cmd+=" $a" ;; esac

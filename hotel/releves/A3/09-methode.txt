@@ -1,9 +1,9 @@
-$ curl -i -X DELETE http://localhost:8080/api/v1/offres
+$ curl -i -X DELETE http://localhost:8101/api/v1/offres
 
 HTTP/1.1 405 
 Allow: GET
 Content-Type: application/problem+json
 Transfer-Encoding: chunked
-Date: Sat, 21 Nov 2026 19:03:19 GMT
+Date: Mon, 23 Nov 2026 15:48:12 GMT
 
 {"detail":"La méthode DELETE n'est pas supportée sur cette ressource ; méthodes autorisées : [GET]","instance":"/api/v1/offres","status":405,"title":"Méthode non supportée","type":"https://hai704i.umontpellier.fr/probleme/methode-non-supportee"}

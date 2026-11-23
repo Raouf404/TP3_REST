@@ -1,0 +1,9 @@
+$ curl -i -X PATCH -H 'Content-Type: application/json' -H 'Authorization: Bearer secret-agence-1' -H 'If-Match: "v1"' -d '{"client":"Grace Hopper"}' http://localhost:8101/api/v1/reservations/R-2790FAAF
+
+HTTP/1.1 200 
+ETag: "v2"
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Mon, 23 Nov 2026 15:48:25 GMT
+
+{"reference":"R-2790FAAF","offreId":"1","client":"Grace Hopper","arrivee":"2026-12-05","depart":"2026-12-08","statut":"CONFIRMEE","self":"http://localhost:8101/api/v1/reservations/R-2790FAAF","offre":"http://localhost:8101/api/v1/offres/1"}

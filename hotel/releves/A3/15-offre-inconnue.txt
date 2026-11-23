@@ -1,8 +1,8 @@
-$ curl -i -X POST -H 'Content-Type: application/json' -d '{"offreId":"999","client":"Alan Turing","arrivee":"2026-12-07","depart":"2026-12-10"}' http://localhost:8080/api/v1/reservations
+$ curl -i -H 'Authorization: Bearer secret-agence-1' -X POST -H 'Content-Type: application/json' -d '{"offreId":"999","client":"Alan Turing","arrivee":"2026-12-07","depart":"2026-12-10"}' http://localhost:8101/api/v1/reservations
 
 HTTP/1.1 404 
 Content-Type: application/problem+json
 Transfer-Encoding: chunked
-Date: Sat, 21 Nov 2026 19:03:19 GMT
+Date: Mon, 23 Nov 2026 15:48:12 GMT
 
 {"detail":"aucune offre d'identifiant 999","instance":"/api/v1/reservations","status":404,"title":"Ressource inconnue","type":"https://hai704i.umontpellier.fr/probleme/ressource-inconnue"}

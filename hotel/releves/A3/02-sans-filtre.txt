@@ -1,8 +1,8 @@
-$ curl -i http://localhost:8080/api/v1/offres
+$ curl -i http://localhost:8101/api/v1/offres
 
 HTTP/1.1 200 
 Content-Type: application/json
 Content-Length: 1015
-Date: Sat, 21 Nov 2026 19:03:19 GMT
+Date: Mon, 23 Nov 2026 15:48:12 GMT
 
-{"elements":[{"id":"1","ville":"Montpellier","dateArrivee":"2026-12-01","dateDepart":"2026-12-31","nbrPersonne":2,"nbrEtoiles":3,"prix":89.00,"self":"http://localhost:8080/api/v1/offres/1","photo":"http://localhost:8080/api/v1/offres/1/photo"},{"id":"2","ville":"Montpellier","dateArrivee":"2026-12-15","dateDepart":"2027-01-15","nbrPersonne":4,"nbrEtoiles":4,"prix":145.00,"self":"http://localhost:8080/api/v1/offres/2","photo":"http://localhost:8080/api/v1/offres/2/photo"},{"id":"3","ville":"Nîmes","dateArrivee":"2026-12-01","dateDepart":"2027-02-28","nbrPersonne":1,"nbrEtoiles":2,"prix":55.00,"self":"http://localhost:8080/api/v1/offres/3","photo":"http://localhost:8080/api/v1/offres/3/photo"},{"id":"4","ville":"Sète","dateArrivee":"2027-01-01","dateDepart":"2027-03-31","nbrPersonne":3,"nbrEtoiles":5,"prix":210.00,"self":"http://localhost:8080/api/v1/offres/4","photo":"http://localhost:8080/api/v1/offres/4/photo"}],"page":0,"taille":20,"total":4,"liens":{"self":"http://localhost:8080/api/v1/offres"}}
+{"elements":[{"id":"1","ville":"Montpellier","dateArrivee":"2026-12-01","dateDepart":"2026-12-31","nbrPersonne":2,"nbrEtoiles":3,"prix":89.00,"self":"http://localhost:8101/api/v1/offres/1","photo":"http://localhost:8101/api/v1/offres/1/photo"},{"id":"2","ville":"Montpellier","dateArrivee":"2026-12-15","dateDepart":"2027-01-15","nbrPersonne":4,"nbrEtoiles":4,"prix":145.00,"self":"http://localhost:8101/api/v1/offres/2","photo":"http://localhost:8101/api/v1/offres/2/photo"},{"id":"3","ville":"Nîmes","dateArrivee":"2026-12-01","dateDepart":"2027-02-28","nbrPersonne":1,"nbrEtoiles":2,"prix":55.00,"self":"http://localhost:8101/api/v1/offres/3","photo":"http://localhost:8101/api/v1/offres/3/photo"},{"id":"4","ville":"Sète","dateArrivee":"2027-01-01","dateDepart":"2027-03-31","nbrPersonne":3,"nbrEtoiles":5,"prix":210.00,"self":"http://localhost:8101/api/v1/offres/4","photo":"http://localhost:8101/api/v1/offres/4/photo"}],"page":0,"taille":20,"total":4,"liens":{"self":"http://localhost:8101/api/v1/offres"}}

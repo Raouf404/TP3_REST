@@ -1,8 +1,9 @@
-$ curl -i http://localhost:8080/api/v1/reservations/R-01367850
+$ curl -i -H 'Authorization: Bearer secret-agence-1' http://localhost:8101/api/v1/reservations/R-2120EFC3
 
 HTTP/1.1 200 
+ETag: "v1"
 Content-Type: application/json
-Content-Length: 219
-Date: Sat, 21 Nov 2026 19:03:19 GMT
+Transfer-Encoding: chunked
+Date: Mon, 23 Nov 2026 15:48:12 GMT
 
-{"reference":"R-01367850","offreId":"1","client":"Ada Lovelace","arrivee":"2026-12-05","depart":"2026-12-08","self":"http://localhost:8080/api/v1/reservations/R-01367850","offre":"http://localhost:8080/api/v1/offres/1"}
+{"reference":"R-2120EFC3","offreId":"1","client":"Ada Lovelace","arrivee":"2026-12-05","depart":"2026-12-08","statut":"CONFIRMEE","self":"http://localhost:8101/api/v1/reservations/R-2120EFC3","offre":"http://localhost:8101/api/v1/offres/1"}

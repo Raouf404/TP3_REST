@@ -2,6 +2,7 @@ package fr.umontpellier.hai704i.hotel.api;
 
 import java.net.URI;
 
+import fr.umontpellier.hai704i.hotel.domaine.exceptions.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -20,10 +21,6 @@ import org.springframework.web.HttpMediaTypeNotAcceptableException;
 import org.springframework.web.HttpMediaTypeNotSupportedException;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
-import fr.umontpellier.hai704i.hotel.domaine.exceptions.Introuvable;
-import fr.umontpellier.hai704i.hotel.domaine.exceptions.CriteresInvalides;
-import fr.umontpellier.hai704i.hotel.domaine.exceptions.OffreDejaReservee;
-import fr.umontpellier.hai704i.hotel.domaine.exceptions.DemandeInvalide;
 
 @RestControllerAdvice
 public class GestionErreurs extends ResponseEntityExceptionHandler {
@@ -127,6 +124,43 @@ public class GestionErreurs extends ResponseEntityExceptionHandler {
                 "Une erreur inattendue s'est produite");
     }
 
+    /** 401 : « authentifiez-vous ». WWW-Authenticate est exigé par le protocole sur un 401. */
+    @ExceptionHandler(NonAuthentifie.class)
+    ResponseEntity<ProblemDetail> nonAuthentifie(NonAuthentifie e) {
+        ProblemDetail p = probleme(HttpStatus.UNAUTHORIZED, "non-authentifie",
+                "Authentification requise", e.getMessage());
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                .header(HttpHeaders.WWW_AUTHENTICATE, "Bearer realm=\"hotel\"")
+                .body(p);
+    }
 
+    /** 403 : l'agence est identifiée, mais la ressource n'est pas la sienne. */
+    @ExceptionHandler(AccesRefuse.class)
+    ProblemDetail accesRefuse(AccesRefuse e) {
+        return probleme(HttpStatus.FORBIDDEN, "acces-refuse", "Accès refusé", e.getMessage());
+    }
+    /** 428 : la modification n'a pas dit sur quelle version elle s'appuie. */
+    @ExceptionHandler(VersionManquante.class)
+    ProblemDetail versionManquante(VersionManquante e) {
+        return probleme(HttpStatus.PRECONDITION_REQUIRED, "condition-requise",
+                "Condition requise", e.getMessage());
+    }
+
+    /** 412 : la condition If-Match est fausse ; rien n'a été modifié. On rend l'ETag courant. */
+    @ExceptionHandler(VersionPerimee.class)
+    ResponseEntity<ProblemDetail> versionPerimee(VersionPerimee e) {
+        String etagCourant = "\"v" + e.versionCourante() + "\"";
+        ProblemDetail p = probleme(HttpStatus.PRECONDITION_FAILED, "precondition-non-satisfaite",
+                "Précondition non satisfaite", e.getMessage());
+        p.setProperty("etagCourant", etagCourant);
+        return ResponseEntity.status(HttpStatus.PRECONDITION_FAILED).eTag(etagCourant).body(p);
+    }
+
+    /** 409 : l'état de la réservation (annulée) s'oppose à la modification. */
+    @ExceptionHandler(ReservationAnnulee.class)
+    ProblemDetail annulee(ReservationAnnulee e) {
+        return probleme(HttpStatus.CONFLICT, "reservation-annulee",
+                "Réservation annulée", e.getMessage());
+    }
 
 }

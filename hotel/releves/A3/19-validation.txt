@@ -1,8 +1,8 @@
-$ curl -i -X POST -H 'Content-Type: application/json' -d '{"offreId":"1","client":"A","arrivee":"2026-12-12","depart":"2026-12-14"}' http://localhost:8080/api/v1/reservations
+$ curl -i -H 'Authorization: Bearer secret-agence-1' -X POST -H 'Content-Type: application/json' -d '{"offreId":"1","client":"A","arrivee":"2026-12-12","depart":"2026-12-14"}' http://localhost:8101/api/v1/reservations
 
 HTTP/1.1 422 
 Content-Type: application/problem+json
 Transfer-Encoding: chunked
-Date: Sat, 21 Nov 2026 19:03:19 GMT
+Date: Mon, 23 Nov 2026 15:48:12 GMT
 
 {"detail":"Le corps est lisible mais certaines valeurs sont invalides","instance":"/api/v1/reservations","status":422,"title":"Demande invalide","type":"https://hai704i.umontpellier.fr/probleme/demande-invalide","erreurs":["client : entre 2 et 80 caractères"]}

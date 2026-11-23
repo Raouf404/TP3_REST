@@ -33,4 +33,9 @@ public class ReservationDepotMemoire implements ReservationDepot {
         reservations.put(reservation.reference(), reservation);
         return reservation;
     }
+    @Override
+    public Optional<Reservation> parCle(String agence, String cleIdempotence){
+        return reservations.values().stream()
+            .filter(r -> agence.equals(r.agence()) && cleIdempotence.equals(r.cleIdempotence()))
+            .findFirst();}
 }

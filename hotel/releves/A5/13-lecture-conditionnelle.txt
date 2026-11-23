@@ -1,0 +1,7 @@
+$ curl -i -H 'Authorization: Bearer secret-agence-1' -H 'If-None-Match: "v2"' http://localhost:8101/api/v1/reservations/R-2790FAAF
+
+HTTP/1.1 304 
+ETag: "v2"
+Date: Mon, 23 Nov 2026 15:48:26 GMT
+
+

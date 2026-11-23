@@ -1,0 +1,8 @@
+$ curl -i -X PATCH -H 'Content-Type: application/json' -H 'Authorization: Bearer secret-agence-1' -H 'If-Match: "v3"' -d '{"client":"X Y"}' http://localhost:8101/api/v1/reservations/R-2790FAAF
+
+HTTP/1.1 409 
+Content-Type: application/problem+json
+Transfer-Encoding: chunked
+Date: Mon, 23 Nov 2026 15:48:26 GMT
+
+{"detail":"La réservation R-2790FAAF est annulée et ne peut plus être modifiée","instance":"/api/v1/reservations/R-2790FAAF","status":409,"title":"Réservation annulée","type":"https://hai704i.umontpellier.fr/probleme/reservation-annulee"}

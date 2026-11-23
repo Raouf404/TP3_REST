@@ -1,9 +1,10 @@
-$ curl -i -X POST -H 'Content-Type: application/json' -d '{"offreId":"1","client":"Alan Turing","arrivee":"2026-12-08","depart":"2026-12-10"}' http://localhost:8080/api/v1/reservations
+$ curl -i -H 'Authorization: Bearer secret-agence-1' -X POST -H 'Content-Type: application/json' -d '{"offreId":"1","client":"Alan Turing","arrivee":"2026-12-08","depart":"2026-12-10"}' http://localhost:8101/api/v1/reservations
 
 HTTP/1.1 201 
-Location: http://localhost:8080/api/v1/reservations/R-3311975A
+Location: http://localhost:8101/api/v1/reservations/R-1A9968CE
+ETag: "v1"
 Content-Type: application/json
 Transfer-Encoding: chunked
-Date: Sat, 21 Nov 2026 19:03:19 GMT
+Date: Mon, 23 Nov 2026 15:48:12 GMT
 
-{"reference":"R-3311975A","offreId":"1","client":"Alan Turing","arrivee":"2026-12-08","depart":"2026-12-10","self":"http://localhost:8080/api/v1/reservations/R-3311975A","offre":"http://localhost:8080/api/v1/offres/1"}
+{"reference":"R-1A9968CE","offreId":"1","client":"Alan Turing","arrivee":"2026-12-08","depart":"2026-12-10","statut":"CONFIRMEE","self":"http://localhost:8101/api/v1/reservations/R-1A9968CE","offre":"http://localhost:8101/api/v1/offres/1"}

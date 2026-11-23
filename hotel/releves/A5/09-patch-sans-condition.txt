@@ -1,0 +1,8 @@
+$ curl -i -X PATCH -H 'Content-Type: application/json' -H 'Authorization: Bearer secret-agence-1' -d '{"client":"Grace Hopper"}' http://localhost:8101/api/v1/reservations/R-2790FAAF
+
+HTTP/1.1 428 
+Content-Type: application/problem+json
+Transfer-Encoding: chunked
+Date: Mon, 23 Nov 2026 15:48:25 GMT
+
+{"detail":"La modification exige la version lue (en-tête If-Match)","instance":"/api/v1/reservations/R-2790FAAF","status":428,"title":"Condition requise","type":"https://hai704i.umontpellier.fr/probleme/condition-requise"}
