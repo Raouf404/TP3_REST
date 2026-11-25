@@ -1,0 +1,10 @@
+$ curl -i 'http://localhost:8201/api/v1/offres?ville=Montpellier&arrivee=2026-12-05&depart=2026-12-08&personnes=2'
+
+HTTP/1.1 200 
+Content-Type: application/json
+Content-Length: 421
+Date: Wed, 25 Nov 2026 17:18:56 GMT
+
+{"elements":[{"id":"peyrou-1","hotelId":"peyrou","ville":"Montpellier","dateArrivee":"2026-12-01","dateDepart":"2026-12-31","nbrPersonne":2,"nbrEtoiles":3,"prix":89.00,"photo":"http://localhost:8101/api/v1/offres/1/photo","self":"http://localhost:8201/api/v1/offres/peyrou-1"}],"total":1,"incidents":[{"hotel":"antigone","cause":"pas de réponse en 2000 ms"},{"hotel":"comedie","cause":"injoignable (ConnectException)"}]}
+
+# durée totale : 2.128109 s

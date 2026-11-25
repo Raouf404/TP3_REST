@@ -1,10 +1,10 @@
-$ curl -i http://localhost:8201/api/v1/offres/1
+$ curl -i http://localhost:8201/api/v1/offres/peyrou-1
 
 HTTP/1.1 200 
 Content-Type: application/json
-Content-Length: 249
-Date: Mon, 23 Nov 2026 17:23:49 GMT
+Content-Length: 263
+Date: Wed, 25 Nov 2026 17:17:24 GMT
 
-{"id":"1","hotelId":"Peyrou","ville":"Montpellier","dateArrivee":"2026-12-01","dateDepart":"2026-12-31","nbrPersonne":2,"nbrEtoiles":3,"prix":89.00,"photo":"http://localhost:8101/api/v1/offres/1/photo","self":"http://localhost:8201/api/v1/offres/1"}
+{"id":"peyrou-1","hotelId":"peyrou","ville":"Montpellier","dateArrivee":"2026-12-01","dateDepart":"2026-12-31","nbrPersonne":2,"nbrEtoiles":3,"prix":89.00,"photo":"http://localhost:8101/api/v1/offres/1/photo","self":"http://localhost:8201/api/v1/offres/peyrou-1"}
 
-# durée totale : 0.008113 s
+# durée totale : 0.008719 s

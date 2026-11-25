@@ -2,13 +2,14 @@
 # Démontre A5.2.3 côté agence : la clé d'idempotence traverse l'agence jusqu'à l'hôtel.
 # curl joue le rôle du comparateur. Prérequis : hôtel sur 8101 et agence sur 8201,
 # tous deux FRAÎCHEMENT redémarrés (les réservations de l'hôtel sont en mémoire).
+# Depuis A6, l'agence publie des références préfixées par l'hôtel : peyrou-R-XXXX chez elle, R-XXXX chez l'hôtel.
 # Usage, depuis agence/ : bash verifierA5-agence.sh
 
 AG=http://localhost:8201
 HO=http://localhost:8101
 J="Content-Type: application/json"
 SECRET_HOTEL="Authorization: Bearer secret-agence-1"
-ADA='{"offreId":"1","client":"Ada Lovelace","arrivee":"2026-12-05","depart":"2026-12-08"}'
+ADA='{"offreId":"peyrou-1","client":"Ada Lovelace","arrivee":"2026-12-05","depart":"2026-12-08"}'
 mkdir -p releves/A5
 ok=0; ko=0
 
@@ -40,8 +41,8 @@ test_code 409 03-agence-sans-cle.txt     -X POST -H "$J" -d "$ADA" "$AG/api/v1/r
 test_code 200 04-agence-lecture.txt      "$LOC"
 
 echo "== Côté hôtel : une seule réservation, faite pour agence1 =="
-test_code 200 05-hotel-lecture.txt       -H "$SECRET_HOTEL" "$HO/api/v1/reservations/$REF"
-verifier "l'hôtel connaît la même référence" "$(champ 05-hotel-lecture.txt reference)" "$REF"
+test_code 200 05-hotel-lecture.txt       -H "$SECRET_HOTEL" "$HO/api/v1/reservations/${REF#peyrou-}"
+verifier "l'hôtel connaît la même référence" "peyrou-$(champ 05-hotel-lecture.txt reference)" "$REF"
 
 echo; echo "Résultat : $ok OK, $ko ÉCHEC. Relevés dans releves/A5/"
-echo "Test manuel restant : relancer l'agence avec --agence.hotel.secret=faux, puis réserver -> 502 attendu."
+echo "Test manuel restant : relancer l'agence avec --agence.hotels.peyrou.secret=faux, puis réserver -> 502 attendu."

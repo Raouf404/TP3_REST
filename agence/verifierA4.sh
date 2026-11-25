@@ -25,9 +25,12 @@ hotel() {      # hotel <port> <options...>
   PIDS+=($!)
 }
 
-agence() {     # agence <url de l'hôtel> : (re)démarre l'agence sur 8201
+agence() {     # agence <url de l'hôtel> : (re)démarre l'agence sur 8201, avec ce SEUL hôtel
   [ -n "$AGENCE" ] && kill "$AGENCE" 2>/dev/null && wait "$AGENCE" 2>/dev/null
-  java -jar "$AGENCE_JAR" --agence.hotel.url="$1" > "$JOURNAUX/agence.log" 2>&1 &
+  # Depuis A6, application.properties déclare trois hôtels : A4 n'en veut qu'un, d'où un fichier à part.
+  printf 'server.port=8201\nagence.hotels.peyrou.url=%s\nagence.hotels.peyrou.secret=secret-agence-1\n' "$1" \
+    > "$JOURNAUX/a4.properties"
+  java -jar "$AGENCE_JAR" --spring.config.location="file:$JOURNAUX/a4.properties" > "$JOURNAUX/agence.log" 2>&1 &
   AGENCE=$!; PIDS+=($AGENCE)
   attendre "$A/pret"
 }
@@ -68,8 +71,8 @@ attendre http://localhost:8103/api/v1/offres/1
 echo "== Hôtel debout =="
 agence http://localhost:8101
 test_code 200 01-recherche.txt           "$A/api/v1/offres?$Q"
-test_code 200 02-consultation.txt        "$A/api/v1/offres/1"
-test_code 404 03-offre-inconnue.txt      "$A/api/v1/offres/999"
+test_code 200 02-consultation.txt        "$A/api/v1/offres/peyrou-1"
+test_code 404 03-offre-inconnue.txt      "$A/api/v1/offres/peyrou-999"
 test_code 400 04-refus-dates.txt         "$A/api/v1/offres?ville=Montpellier&arrivee=2026-12-08&depart=2026-12-05"
 
 echo "== Hôtel arrêté =="

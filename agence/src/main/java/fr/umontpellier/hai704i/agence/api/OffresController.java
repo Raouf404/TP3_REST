@@ -11,8 +11,10 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
+import fr.umontpellier.hai704i.agence.api.vue.IncidentVue;
 import fr.umontpellier.hai704i.agence.api.vue.OffreVue;
 import fr.umontpellier.hai704i.agence.api.vue.PageVue;
+import fr.umontpellier.hai704i.agence.domaine.ResultatRecherche;
 import fr.umontpellier.hai704i.agence.service.ServiceAgence;
 
 @RestController
@@ -36,10 +38,13 @@ public class OffresController {
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate depart,
             @RequestParam(required = false) Integer personnes) {
         String base = base();
-        List<OffreVue> vues = service.rechercher(ville, arrivee, depart, personnes).stream()
+        ResultatRecherche resultat = service.rechercher(ville, arrivee, depart, personnes);
+        List<OffreVue> vues = resultat.offres().stream()
                 .map(o -> OffreVue.depuis(o, base))
                 .toList();
-        return new PageVue<>(vues, vues.size());
+        // 200 même si des hôtels manquent : la réponse est vraie ET dit ce qui manque (incidents).
+        return new PageVue<>(vues, vues.size(),
+                resultat.incidents().stream().map(IncidentVue::depuis).toList());
     }
 
     @GetMapping("/{id}")

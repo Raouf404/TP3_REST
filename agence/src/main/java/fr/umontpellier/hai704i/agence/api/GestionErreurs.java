@@ -11,9 +11,11 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
+import fr.umontpellier.hai704i.agence.api.vue.IncidentVue;
+import fr.umontpellier.hai704i.agence.domaine.exceptions.AucunHotelDisponible;
 import fr.umontpellier.hai704i.agence.domaine.exceptions.HotelTropLent;
 import fr.umontpellier.hai704i.agence.domaine.exceptions.IncidentHotel;
-import fr.umontpellier.hai704i.agence.domaine.exceptions.OffreIntrouvable;
+import fr.umontpellier.hai704i.agence.domaine.exceptions.Introuvable;
 import fr.umontpellier.hai704i.agence.domaine.exceptions.RefusHotel;
 
 @RestControllerAdvice
@@ -29,8 +31,8 @@ public class GestionErreurs extends ResponseEntityExceptionHandler {
         return p;
     }
 
-    @ExceptionHandler(OffreIntrouvable.class)
-    ProblemDetail introuvable(OffreIntrouvable e) {
+    @ExceptionHandler(Introuvable.class)
+    ProblemDetail introuvable(Introuvable e) {
         return probleme(HttpStatus.NOT_FOUND, "ressource-inconnue", "Ressource inconnue", e.getMessage());
     }
 
@@ -52,6 +54,18 @@ public class GestionErreurs extends ResponseEntityExceptionHandler {
                 delai ? "hotel-trop-lent" : "hotel-indisponible",
                 delai ? "Hôtel trop lent" : "Hôtel indisponible", e.getMessage());
         p.setProperty("hotel", e.hotel());
+        return p;
+    }
+
+    /** Aucun hôtel n'a répondu : 504 si tous ont dépassé le délai, 502 sinon ; chaque incident est nommé. */
+    @ExceptionHandler(AucunHotelDisponible.class)
+    ProblemDetail aucunHotel(AucunHotelDisponible e) {
+        JOURNAL.warn("{} : {}", e.getMessage(), e.incidents());
+        boolean delai = e.delaiDepasse();
+        ProblemDetail p = probleme(delai ? HttpStatus.GATEWAY_TIMEOUT : HttpStatus.BAD_GATEWAY,
+                delai ? "hotels-trop-lents" : "hotels-indisponibles",
+                delai ? "Hôtels trop lents" : "Hôtels indisponibles", e.getMessage());
+        p.setProperty("incidents", e.incidents().stream().map(IncidentVue::depuis).toList());
         return p;
     }
 

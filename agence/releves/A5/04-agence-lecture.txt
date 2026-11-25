@@ -1,8 +1,8 @@
-$ curl -i http://localhost:8201/api/v1/reservations/R-C1DB72F6
+$ curl -i http://localhost:8201/api/v1/reservations/peyrou-R-829BD1B3
 
 HTTP/1.1 200 
 Content-Type: application/json
-Content-Length: 209
-Date: Mon, 23 Nov 2026 17:24:52 GMT
+Content-Length: 230
+Date: Wed, 25 Nov 2026 17:18:18 GMT
 
-{"reference":"R-C1DB72F6","offreId":"1","hotel":"Peyrou","client":"Ada Lovelace","arrivee":"2026-12-05","depart":"2026-12-08","statut":"CONFIRMEE","self":"http://localhost:8201/api/v1/reservations/R-C1DB72F6"}
+{"reference":"peyrou-R-829BD1B3","offreId":"peyrou-1","hotel":"peyrou","client":"Ada Lovelace","arrivee":"2026-12-05","depart":"2026-12-08","statut":"CONFIRMEE","self":"http://localhost:8201/api/v1/reservations/peyrou-R-829BD1B3"}
