@@ -1,0 +1,9 @@
+$ curl -i -X POST -H 'Content-Type: application/json' -H 'Idempotency-Key: a7-1' -d '{"offreId":"antigone-1","client":"Ada Lovelace","arrivee":"2026-12-05","depart":"2026-12-08"}' http://localhost:8202/api/v1/reservations
+
+HTTP/1.1 201 
+Location: http://localhost:8202/api/v1/reservations/antigone-R-6594F9F9
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Thu, 26 Nov 2026 21:40:06 GMT
+
+{"reference":"antigone-R-6594F9F9","offreId":"antigone-1","hotel":"antigone","client":"Ada Lovelace","arrivee":"2026-12-05","depart":"2026-12-08","statut":"CONFIRMEE","self":"http://localhost:8202/api/v1/reservations/antigone-R-6594F9F9"}

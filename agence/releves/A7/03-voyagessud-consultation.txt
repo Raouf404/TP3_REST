@@ -1,0 +1,8 @@
+$ curl -i http://localhost:8201/api/v1/offres/peyrou-1
+
+HTTP/1.1 200 
+Content-Type: application/json
+Content-Length: 263
+Date: Thu, 26 Nov 2026 21:40:06 GMT
+
+{"id":"peyrou-1","hotelId":"peyrou","ville":"Montpellier","dateArrivee":"2026-12-01","dateDepart":"2026-12-31","nbrPersonne":2,"nbrEtoiles":3,"prix":97.90,"photo":"http://localhost:8101/api/v1/offres/1/photo","self":"http://localhost:8201/api/v1/offres/peyrou-1"}

@@ -17,7 +17,9 @@ import fr.umontpellier.hai704i.agence.domaine.exceptions.HotelTropLent;
 import fr.umontpellier.hai704i.agence.domaine.exceptions.IncidentHotel;
 import fr.umontpellier.hai704i.agence.domaine.exceptions.Introuvable;
 import fr.umontpellier.hai704i.agence.domaine.exceptions.RefusHotel;
-
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import org.springframework.beans.factory.annotation.Value;
 /**
  * Compose plusieurs hôtels. Deux hôtels peuvent avoir une offre « 1 » : l'agence publie donc
  * des identifiants préfixés par le nom de l'hôtel (« peyrou-1 », « peyrou-R-1A2B3C4D »),
@@ -29,9 +31,11 @@ public class ServiceAgence {
     private static final String SEPARATEUR = "-";
 
     private final List<Hotel> hotels;
+    private final BigDecimal marge;
 
-    ServiceAgence(List<Hotel> hotels) {
+    ServiceAgence(List<Hotel> hotels, @Value("${agence.marge}") BigDecimal marge) {
         this.hotels = hotels;
+        this.marge = marge;
     }
 
     /**
@@ -77,7 +81,7 @@ public class ServiceAgence {
     public Offre consulter(String id) {
         Hotel hotel = hotelDe(id, "aucune offre d'identifiant " + id);
         return hotel.consulter(local(id))
-                .map(ServiceAgence::publiee)
+                .map(this::publiee)
                 .orElseThrow(() -> new Introuvable("aucune offre d'identifiant " + id));
     }
 
@@ -107,11 +111,13 @@ public class ServiceAgence {
         return id.substring(id.indexOf(SEPARATEUR) + 1);
     }
 
-    private static Offre publiee(Offre o) {
+    private Offre publiee(Offre o) {
+        BigDecimal prixAgence = o.prix()
+                .multiply(BigDecimal.ONE.add(marge))
+                .setScale(2, RoundingMode.HALF_UP);
         return new Offre(o.hotelId() + SEPARATEUR + o.id(), o.hotelId(), o.ville(), o.dateArrivee(),
-                o.dateDepart(), o.nbrPersonne(), o.nbrEtoiles(), o.prix(), o.photo());
+                o.dateDepart(), o.nbrPersonne(), o.nbrEtoiles(), prixAgence, o.photo());
     }
-
     private static Reservation publiee(Reservation r) {
         return new Reservation(r.hotel() + SEPARATEUR + r.reference(), r.hotel() + SEPARATEUR + r.offreId(),
                 r.hotel(), r.client(), r.arrivee(), r.depart(), r.statut());

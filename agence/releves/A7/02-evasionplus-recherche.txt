@@ -1,0 +1,8 @@
+$ curl -i 'http://localhost:8202/api/v1/offres?ville=Montpellier&arrivee=2026-12-05&depart=2026-12-08&personnes=2'
+
+HTTP/1.1 200 
+Content-Type: application/json
+Content-Length: 635
+Date: Thu, 26 Nov 2026 21:40:06 GMT
+
+{"elements":[{"id":"antigone-1","hotelId":"antigone","ville":"Montpellier","dateArrivee":"2026-12-01","dateDepart":"2026-12-31","nbrPersonne":2,"nbrEtoiles":3,"prix":111.25,"photo":"http://localhost:8102/api/v1/offres/1/photo","self":"http://localhost:8202/api/v1/offres/antigone-1"},{"id":"peyrou-1","hotelId":"peyrou","ville":"Montpellier","dateArrivee":"2026-12-01","dateDepart":"2026-12-31","nbrPersonne":2,"nbrEtoiles":3,"prix":111.25,"photo":"http://localhost:8101/api/v1/offres/1/photo","self":"http://localhost:8202/api/v1/offres/peyrou-1"}],"total":2,"incidents":[{"hotel":"comedie","cause":"injoignable (ConnectException)"}]}
