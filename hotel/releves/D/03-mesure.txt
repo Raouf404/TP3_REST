@@ -1,0 +1,4 @@
+Mesure sur 50 lectures de http://localhost:8101/api/v1/offres/1/photo (même machine, hôtel chaud)
+
+sans condition       : 64246 octets par réponse, 1.99 ms en moyenne
+If-None-Match (304)  : 133 octets par réponse, 1.85 ms en moyenne

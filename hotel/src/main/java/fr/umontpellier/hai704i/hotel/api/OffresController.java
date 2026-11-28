@@ -1,10 +1,12 @@
 package fr.umontpellier.hai704i.hotel.api;
 
+import java.time.Duration;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 
 import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.http.CacheControl;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.util.DigestUtils;
@@ -68,6 +70,9 @@ public class OffresController {
     /**
      * GET /api/v1/offres/{id}/photo : la photo est une sous-ressource binaire,
      * pas un champ base64 dans le JSON.
+     * Avec If-None-Match égal à l'ETag, Spring répond 304 sans corps (bonus D).
+     * Cache-Control : la photo est publique et ne change presque jamais ; une heure de fraîcheur
+     * borne le temps où un client peut garder une ancienne photo, ensuite il revalide par l'ETag.
      */
     @GetMapping(value = "/{id}/photo", produces = MediaType.IMAGE_JPEG_VALUE)
     public ResponseEntity<byte[]> photo(@PathVariable String id) {
@@ -76,6 +81,7 @@ public class OffresController {
                 .contentType(MediaType.IMAGE_JPEG)
                 .contentLength(octets.length)
                 .eTag("\"" + DigestUtils.md5DigestAsHex(octets) + "\"")
+                .cacheControl(CacheControl.maxAge(Duration.ofHours(1)).cachePublic())
                 .body(octets);
     }
 }
