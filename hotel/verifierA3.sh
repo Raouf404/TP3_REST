@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Vérifie les codes de l'étape A3 et enregistre chaque échange dans releves/A3/.
-# À lancer sur un hôtel qui vient de (re)démarrer.
+# À lancer sur un hôtel qui vient de (re)démarrer, sur une base vide : depuis A8 l'hôtel persiste en H2,
+# lancez-le donc avec --spring.profiles.active=memoire (le comportement de A3 à A7).
 # Usage : bash verifierA3.sh 8101    (mettre le port affiché au démarrage)
 A1="Authorization: Bearer secret-agence-1"
 PORT=${1:-8101}

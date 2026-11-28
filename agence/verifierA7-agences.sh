@@ -46,8 +46,8 @@ absent() {     # absent <description> <fichier> <motif>
 }
 
 echo "Démarrage : hôtels 8101 et 8102 ; agences voyagessud 8201 (10 %) et evasionplus 8202 (25 %)"
-lancer hotel-8101 "$HOTEL_JAR" --server.port=8101
-lancer hotel-8102 "$HOTEL_JAR" --server.port=8102
+lancer hotel-8101 "$HOTEL_JAR" --spring.profiles.active=memoire --server.port=8101
+lancer hotel-8102 "$HOTEL_JAR" --spring.profiles.active=memoire --server.port=8102
 attendre http://localhost:8101/api/v1/offres/1
 attendre http://localhost:8102/api/v1/offres/1
 lancer voyagessud "$AGENCE_JAR"

@@ -1,7 +1,20 @@
-$ java -jar target/comparateur.jar 
+$ java -jar target/comparateur.jar   (recherche Montpellier, 2026-12-05 -> 2026-12-08, 2 personnes)
 
 
-Recherche : Montpellier, du 2026-12-05 au 2026-12-08, 2 personne(s)
+Comparateur — agences interrogées : voyagessud, evasionplus
+
+1. Rechercher et comparer des offres
+2. Consulter une offre de la dernière recherche
+3. Réserver une offre de la dernière recherche
+4. Rejouer la dernière demande de réservation (même demande, sans doublon)
+5. Retrouver une réservation (puis la modifier ou l'annuler)
+0. Quitter
+Choix : 1
+Ville : Montpellier
+Arrivée (AAAA-MM-JJ) : 2026-12-05
+Départ (AAAA-MM-JJ) : 2026-12-08
+Nombre de personnes : 2
+Interrogation des agences...
 
 N°  Agence       Offre        Hôtel      Ville        Pers.   Prix/nuit
 1   voyagessud   antigone-1   antigone   Montpellier  2         97.90 €
@@ -9,3 +22,11 @@ N°  Agence       Offre        Hôtel      Ville        Pers.   Prix/nuit
 Agence sans réponse : evasionplus (injoignable (ConnectException))
 Hôtel sans réponse : voyagessud / comedie (injoignable (ConnectException))
 
+1. Rechercher et comparer des offres
+2. Consulter une offre de la dernière recherche
+3. Réserver une offre de la dernière recherche
+4. Rejouer la dernière demande de réservation (même demande, sans doublon)
+5. Retrouver une réservation (puis la modifier ou l'annuler)
+0. Quitter
+Choix : 0
+Au revoir.

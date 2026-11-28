@@ -1,0 +1,111 @@
+$ java -jar target/comparateur.jar   (saisies réaffichées après chaque invite)
+
+
+Comparateur — agences interrogées : voyagessud, evasionplus
+
+1. Rechercher et comparer des offres
+2. Consulter une offre de la dernière recherche
+3. Réserver une offre de la dernière recherche
+4. Rejouer la dernière demande de réservation (même demande, sans doublon)
+5. Retrouver une réservation (puis la modifier ou l'annuler)
+0. Quitter
+Choix : 1
+Ville : Montpellier
+Arrivée (AAAA-MM-JJ) : 2026-12-05
+Départ (AAAA-MM-JJ) : 2026-12-08
+Nombre de personnes : 2
+Interrogation des agences...
+
+N°  Agence       Offre        Hôtel      Ville        Pers.   Prix/nuit
+1   voyagessud   antigone-1   antigone   Montpellier  2         97.90 €
+2   voyagessud   peyrou-1     peyrou     Montpellier  2         97.90 €
+3   evasionplus  antigone-1   antigone   Montpellier  2        111.25 €
+4   evasionplus  peyrou-1     peyrou     Montpellier  2        111.25 €
+Hôtel sans réponse : voyagessud / comedie (injoignable (ConnectException))
+Hôtel sans réponse : evasionplus / comedie (injoignable (ConnectException))
+
+1. Rechercher et comparer des offres
+2. Consulter une offre de la dernière recherche
+3. Réserver une offre de la dernière recherche
+4. Rejouer la dernière demande de réservation (même demande, sans doublon)
+5. Retrouver une réservation (puis la modifier ou l'annuler)
+0. Quitter
+Choix : 2
+N° de l'offre (1 à 4) : 1
+Offre antigone-1 chez voyagessud — hôtel antigone, Montpellier
+  3 étoile(s), jusqu'à 2 personne(s)
+  disponible du 2026-12-01 au 2026-12-31
+  97.90 € la nuit
+
+1. Rechercher et comparer des offres
+2. Consulter une offre de la dernière recherche
+3. Réserver une offre de la dernière recherche
+4. Rejouer la dernière demande de réservation (même demande, sans doublon)
+5. Retrouver une réservation (puis la modifier ou l'annuler)
+0. Quitter
+Choix : 3
+N° de l'offre (1 à 4) : 1
+Nom du client : Ada Lovelace
+Arrivée [2026-12-05] : 
+Départ [2026-12-08] : 
+Réservation confirmée.
+Réservation antigone-R-5B1200AC (agence voyagessud, hôtel antigone)
+  Ada Lovelace, offre antigone-1, du 2026-12-05 au 2026-12-08 — CONFIRMEE
+
+1. Rechercher et comparer des offres
+2. Consulter une offre de la dernière recherche
+3. Réserver une offre de la dernière recherche
+4. Rejouer la dernière demande de réservation (même demande, sans doublon)
+5. Retrouver une réservation (puis la modifier ou l'annuler)
+0. Quitter
+Choix : 4
+Nouvel envoi de la demande : antigone-1 chez voyagessud pour Ada Lovelace...
+Cette demande avait déjà abouti : la réservation existante est rendue, aucune n'a été créée.
+Réservation antigone-R-5B1200AC (agence voyagessud, hôtel antigone)
+  Ada Lovelace, offre antigone-1, du 2026-12-05 au 2026-12-08 — CONFIRMEE
+
+1. Rechercher et comparer des offres
+2. Consulter une offre de la dernière recherche
+3. Réserver une offre de la dernière recherche
+4. Rejouer la dernière demande de réservation (même demande, sans doublon)
+5. Retrouver une réservation (puis la modifier ou l'annuler)
+0. Quitter
+Choix : 3
+N° de l'offre (1 à 4) : 1
+Nom du client : Grace Hopper
+Arrivée [2026-12-05] : 
+Départ [2026-12-08] : 
+Refusé par voyagessud : L'offre 1 est déjà réservée sur cette période
+
+1. Rechercher et comparer des offres
+2. Consulter une offre de la dernière recherche
+3. Réserver une offre de la dernière recherche
+4. Rejouer la dernière demande de réservation (même demande, sans doublon)
+5. Retrouver une réservation (puis la modifier ou l'annuler)
+0. Quitter
+Choix : 5
+Réservations de cette session :
+  1. antigone-R-5B1200AC (voyagessud)
+Numéro (vide = saisir une autre référence) : 1
+Réservation antigone-R-5B1200AC (agence voyagessud, hôtel antigone)
+  Ada Lovelace, offre antigone-1, du 2026-12-05 au 2026-12-08 — CONFIRMEE
+1. Modifier   2. Annuler   0. Retour au menu
+Choix : 1
+Laissez vide ce qui ne change pas.
+Client [Ada Lovelace] : Ada King
+Arrivée [2026-12-05] : 
+Départ [2026-12-08] : 2026-12-09
+Réservation modifiée.
+Réservation antigone-R-5B1200AC (agence voyagessud, hôtel antigone)
+  Ada King, offre antigone-1, du 2026-12-05 au 2026-12-09 — CONFIRMEE
+1. Modifier   2. Annuler   0. Retour au menu
+Choix : 0
+
+1. Rechercher et comparer des offres
+2. Consulter une offre de la dernière recherche
+3. Réserver une offre de la dernière recherche
+4. Rejouer la dernière demande de réservation (même demande, sans doublon)
+5. Retrouver une réservation (puis la modifier ou l'annuler)
+0. Quitter
+Choix : 0
+Au revoir.

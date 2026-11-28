@@ -23,7 +23,7 @@ attendre() {   # attendre <url> : jusqu'à ce que le port réponde
 
 hotel() {      # hotel <port> <options...>
   local port=$1; shift
-  java -jar "$HOTEL_JAR" --server.port="$port" "$@" > "$JOURNAUX/hotel-$port.log" 2>&1 &
+  java -jar "$HOTEL_JAR" --spring.profiles.active=memoire --server.port="$port" "$@" > "$JOURNAUX/hotel-$port.log" 2>&1 &
   PIDS+=($!)
 }
 

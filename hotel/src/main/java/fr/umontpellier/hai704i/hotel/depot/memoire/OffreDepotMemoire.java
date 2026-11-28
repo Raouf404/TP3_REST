@@ -1,8 +1,5 @@
 package fr.umontpellier.hai704i.hotel.depot.memoire;
 
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.UncheckedIOException;
 import java.time.LocalDate;
 import java.util.Comparator;
 import java.util.List;
@@ -10,13 +7,16 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 
-import org.springframework.core.io.ClassPathResource;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Repository;
 
 import fr.umontpellier.hai704i.hotel.depot.OffreDepot;
+import fr.umontpellier.hai704i.hotel.depot.Photos;
 import fr.umontpellier.hai704i.hotel.domaine.Offre;
 
+/** Réalisation en mémoire, gardée pour les essais : --spring.profiles.active=memoire. */
 @Repository
+@Profile("memoire")
 public class OffreDepotMemoire implements OffreDepot {
 
     private final Map<String, Offre> offres = new ConcurrentHashMap<>();
@@ -36,17 +36,7 @@ public class OffreDepotMemoire implements OffreDepot {
 
     @Override
     public Optional<byte[]> photo(String id) {
-        return parId(id)
-                .map(Offre::fichierPhoto)
-                .map(fichier -> new ClassPathResource("photos/" + fichier))
-                .filter(ClassPathResource::exists)
-                .map(ressource -> {
-                    try (InputStream in = ressource.getInputStream()) {
-                        return in.readAllBytes();
-                    } catch (IOException e) {
-                        throw new UncheckedIOException(e);
-                    }
-                });
+        return parId(id).flatMap(o -> Photos.lire(o.fichierPhoto()));
     }
 
     @Override

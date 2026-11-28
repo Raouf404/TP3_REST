@@ -83,6 +83,16 @@ public class ClientAgence implements Agence {
     }
 
     @Override
+    public Offre consulter(String offreId) {
+        ResponseEntity<OffreAgence> reponse = appeler(() -> client.get()
+                .uri("/api/v1/offres/{id}", offreId)
+                .accept(MediaType.APPLICATION_JSON)
+                .retrieve()
+                .toEntity(OffreAgence.class));
+        return versDomaine(verifier(reponse, 200));
+    }
+
+    @Override
     public ResultatReservation reserver(String offreId, String nomClient, LocalDate arrivee, LocalDate depart,
                                         String cleIdempotence) {
         ResponseEntity<ReservationAgence> reponse = appeler(() -> client.post()
@@ -95,10 +105,57 @@ public class ClientAgence implements Agence {
                 .toEntity(ReservationAgence.class));
 
         int statut = reponse.getStatusCode().value();
-        ReservationAgence r = verifier(reponse, statut == 201 ? 201 : 200);
+        verifier(reponse, statut == 201 ? 201 : 200);
         // 201 : l'agence (donc l'hôtel) a créé. 200 : la demande avait déjà abouti, rien n'a été recréé.
-        return new ResultatReservation(new Reservation(r.reference(), nom, r.offreId(), r.hotel(), r.client(),
-                r.arrivee(), r.depart(), r.statut()), statut == 201);
+        return new ResultatReservation(versDomaine(reponse), statut == 201);
+    }
+
+    @Override
+    public Reservation consulterReservation(String reference) {
+        ResponseEntity<ReservationAgence> reponse = appeler(() -> client.get()
+                .uri("/api/v1/reservations/{reference}", reference)
+                .accept(MediaType.APPLICATION_JSON)
+                .retrieve()
+                .toEntity(ReservationAgence.class));
+        verifier(reponse, 200);
+        return versDomaine(reponse);
+    }
+
+    @Override
+    public Reservation modifierReservation(String reference, String version, String nomClient,
+                                           LocalDate arrivee, LocalDate depart) {
+        ResponseEntity<ReservationAgence> reponse = appeler(() -> client.patch()
+                .uri("/api/v1/reservations/{reference}", reference)
+                .headers(h -> {
+                    if (version != null) {
+                        h.setIfMatch(version);   // la version lue : un état périmé sera refusé (412)
+                    }
+                })
+                .contentType(MediaType.APPLICATION_JSON)
+                .accept(MediaType.APPLICATION_JSON)
+                .body(new ModificationAgence(nomClient, arrivee, depart))
+                .retrieve()
+                .toEntity(ReservationAgence.class));
+        verifier(reponse, 200);
+        return versDomaine(reponse);
+    }
+
+    @Override
+    public void annulerReservation(String reference) {
+        ResponseEntity<Void> reponse = appeler(() -> client.delete()
+                .uri("/api/v1/reservations/{reference}", reference)
+                .retrieve()
+                .toBodilessEntity());
+        if (reponse.getStatusCode().value() != 204) {
+            throw new AgenceEnPanne(nom, "statut inattendu " + reponse.getStatusCode().value() + " à une annulation");
+        }
+    }
+
+    /** Le corps et l'ETag : la version vit dans l'en-tête, pas dans la représentation. */
+    private Reservation versDomaine(ResponseEntity<ReservationAgence> reponse) {
+        ReservationAgence r = reponse.getBody();
+        return new Reservation(r.reference(), nom, r.offreId(), r.hotel(), r.client(),
+                r.arrivee(), r.depart(), r.statut(), reponse.getHeaders().getETag());
     }
 
     /** Lit le code et l'en-tête Content-Type, pas seulement le corps. */
@@ -174,6 +231,9 @@ public class ClientAgence implements Agence {
     }
 
     record DemandeAgence(String offreId, String client, LocalDate arrivee, LocalDate depart) {
+    }
+
+    record ModificationAgence(String client, LocalDate arrivee, LocalDate depart) {
     }
 
     record ReservationAgence(String reference, String offreId, String hotel, String client,

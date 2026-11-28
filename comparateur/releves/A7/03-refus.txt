@@ -1,6 +1,27 @@
-$ java -jar target/comparateur.jar --comparateur.recherche.arrivee=2026-12-08 --comparateur.recherche.depart=2026-12-05
+$ java -jar target/comparateur.jar   (recherche Montpellier, 2026-12-08 -> 2026-12-05, 2 personnes)
 
 
-Recherche : Montpellier, du 2026-12-08 au 2026-12-05, 2 personne(s)
+Comparateur — agences interrogées : voyagessud, evasionplus
 
-REFUS de voyagessud (400) : La date de départ doit être après la date d'arrivée
+1. Rechercher et comparer des offres
+2. Consulter une offre de la dernière recherche
+3. Réserver une offre de la dernière recherche
+4. Rejouer la dernière demande de réservation (même demande, sans doublon)
+5. Retrouver une réservation (puis la modifier ou l'annuler)
+0. Quitter
+Choix : 1
+Ville : Montpellier
+Arrivée (AAAA-MM-JJ) : 2026-12-08
+Départ (AAAA-MM-JJ) : 2026-12-05
+Nombre de personnes : 2
+Interrogation des agences...
+Refusé par voyagessud : La date de départ doit être après la date d'arrivée
+
+1. Rechercher et comparer des offres
+2. Consulter une offre de la dernière recherche
+3. Réserver une offre de la dernière recherche
+4. Rejouer la dernière demande de réservation (même demande, sans doublon)
+5. Retrouver une réservation (puis la modifier ou l'annuler)
+0. Quitter
+Choix : 0
+Au revoir.

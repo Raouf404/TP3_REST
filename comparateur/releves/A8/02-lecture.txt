@@ -1,0 +1,9 @@
+$ curl -i http://localhost:8201/api/v1/reservations/antigone-R-5B1200AC 
+
+HTTP/1.1 200 
+ETag: "v2"
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Sat, 28 Nov 2026 15:15:50 GMT
+
+{"reference":"antigone-R-5B1200AC","offreId":"antigone-1","hotel":"antigone","client":"Ada King","arrivee":"2026-12-05","depart":"2026-12-09","statut":"CONFIRMEE","self":"http://localhost:8201/api/v1/reservations/antigone-R-5B1200AC"}

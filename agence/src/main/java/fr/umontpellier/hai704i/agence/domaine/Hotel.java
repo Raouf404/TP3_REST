@@ -18,4 +18,11 @@ public interface Hotel {
                                  String cleIdempotence);
 
     Reservation consulterReservation(String reference);
+
+    /** Modifie à condition que la réservation soit encore dans la version lue ; null = champ inchangé. */
+    Reservation modifierReservation(String reference, String version, String client,
+                                    LocalDate arrivee, LocalDate depart);
+
+    /** Annule ; annuler une réservation déjà annulée ne change rien. */
+    void annulerReservation(String reference);
 }

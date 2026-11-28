@@ -4,14 +4,15 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
 import org.springframework.stereotype.Service;
 
 import fr.umontpellier.hai704i.comparateur.domaine.Agence;
+import fr.umontpellier.hai704i.comparateur.domaine.DemandeReservation;
 import fr.umontpellier.hai704i.comparateur.domaine.Incident;
 import fr.umontpellier.hai704i.comparateur.domaine.Offre;
+import fr.umontpellier.hai704i.comparateur.domaine.Reservation;
 import fr.umontpellier.hai704i.comparateur.domaine.ResultatAgence;
 import fr.umontpellier.hai704i.comparateur.domaine.ResultatComparaison;
 import fr.umontpellier.hai704i.comparateur.domaine.ResultatReservation;
@@ -31,6 +32,11 @@ public class ServiceComparateur {
 
     ServiceComparateur(List<Agence> agences) {
         this.agences = agences;
+    }
+
+    /** Les noms des agences configurées, dans l'ordre de la configuration. */
+    public List<String> agences() {
+        return agences.stream().map(Agence::nom).toList();
     }
 
     /**
@@ -73,22 +79,41 @@ public class ServiceComparateur {
         return new ResultatComparaison(offres, agencesAbsentes, hotelsAbsents);
     }
 
+    public Offre consulterOffre(String nomAgence, String offreId) {
+        return agence(nomAgence).consulter(offreId);
+    }
+
     /**
-     * Réserve une offre auprès d'une agence. La clé d'idempotence est créée UNE fois, ici, avant
-     * le premier envoi. Si l'agence ne répond pas (réponse perdue, délai dépassé), on réessaie
-     * une fois avec la MÊME clé : si la première demande avait abouti, l'hôtel la reconnaît et
-     * rend la même réservation (200), sans doublon.
+     * Envoie une demande de réservation. Sa clé a été fixée à sa création (DemandeReservation.nouvelle) :
+     * si l'agence ne répond pas (réponse perdue, délai dépassé), on réessaie une fois avec la MÊME clé ;
+     * et renvoyer plus tard la même demande la rejoue. Dans les deux cas, si elle avait abouti, l'hôtel
+     * la reconnaît et rend la même réservation (creee = false), sans doublon.
      */
-    public ResultatReservation reserver(String nomAgence, String offreId, String client,
-                                        LocalDate arrivee, LocalDate depart) {
-        Agence agence = agences.stream().filter(a -> a.nom().equals(nomAgence)).findFirst()
-                .orElseThrow(() -> new AgenceInconnue(nomAgence));
-        String cle = UUID.randomUUID().toString();
+    public ResultatReservation reserver(DemandeReservation d) {
+        Agence agence = agence(d.agence());
         try {
-            return agence.reserver(offreId, client, arrivee, depart, cle);
+            return agence.reserver(d.offreId(), d.client(), d.arrivee(), d.depart(), d.cle());
         } catch (IncidentAgence premiereTentative) {
-            return agence.reserver(offreId, client, arrivee, depart, cle);   // même clé : pas de doublon
+            return agence.reserver(d.offreId(), d.client(), d.arrivee(), d.depart(), d.cle());
         }
+    }
+
+    public Reservation consulterReservation(String nomAgence, String reference) {
+        return agence(nomAgence).consulterReservation(reference);
+    }
+
+    /** Modifie la réservation telle qu'elle a été lue : si quelqu'un l'a changée depuis, c'est refusé. */
+    public Reservation modifierReservation(Reservation lue, String client, LocalDate arrivee, LocalDate depart) {
+        return agence(lue.agence()).modifierReservation(lue.reference(), lue.version(), client, arrivee, depart);
+    }
+
+    public void annulerReservation(Reservation r) {
+        agence(r.agence()).annulerReservation(r.reference());
+    }
+
+    private Agence agence(String nom) {
+        return agences.stream().filter(a -> a.nom().equals(nom)).findFirst()
+                .orElseThrow(() -> new AgenceInconnue(nom));
     }
 
     private Reponse interroger(Agence a, String ville, LocalDate arrivee, LocalDate depart, Integer personnes) {

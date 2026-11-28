@@ -110,7 +110,7 @@ public class ClientHotel implements Hotel {
             throw new HotelEnPanne(nom, "réponse inattendue " + statut + " à une réservation");
         }
         // 201 : l'hôtel a créé. 200 : il a reconnu un réessai et rend la réservation existante.
-        return new ResultatReservation(versDomaine(reponse.getBody()), statut == 201);
+        return new ResultatReservation(versDomaine(reponse), statut == 201);
     }
 
     @Override
@@ -121,7 +121,40 @@ public class ClientHotel implements Hotel {
                 .accept(MediaType.APPLICATION_JSON)
                 .retrieve()
                 .toEntity(ReservationHotel.class));
-        return versDomaine(verifier(reponse));
+        verifier(reponse);
+        return versDomaine(reponse);
+    }
+
+    @Override
+    public Reservation modifierReservation(String reference, String version, String nomClient,
+                                           LocalDate arrivee, LocalDate depart) {
+        ResponseEntity<ReservationHotel> reponse = appeler(() -> client.patch()
+                .uri("/api/v1/reservations/{reference}", reference)
+                .headers(h -> {
+                    h.setBearerAuth(secret);
+                    if (version != null && !version.isBlank()) {
+                        h.setIfMatch(version);   // sans condition, l'hôtel répondra 428 : on ne l'invente pas
+                    }
+                })
+                .contentType(MediaType.APPLICATION_JSON)
+                .accept(MediaType.APPLICATION_JSON)
+                .body(new ModificationHotel(nomClient, arrivee, depart))
+                .retrieve()
+                .toEntity(ReservationHotel.class));
+        verifier(reponse);
+        return versDomaine(reponse);
+    }
+
+    @Override
+    public void annulerReservation(String reference) {
+        ResponseEntity<Void> reponse = appeler(() -> client.delete()
+                .uri("/api/v1/reservations/{reference}", reference)
+                .headers(h -> h.setBearerAuth(secret))
+                .retrieve()
+                .toBodilessEntity());
+        if (reponse.getStatusCode().value() != HttpStatus.NO_CONTENT.value()) {
+            throw new HotelEnPanne(nom, "statut inattendu " + reponse.getStatusCode().value() + " à une annulation");
+        }
     }
 
     private <T> T verifier(ResponseEntity<T> reponse) {
@@ -143,11 +176,12 @@ public class ClientHotel implements Hotel {
             return appel.get();
         } catch (RestClientResponseException e) {
             int statut = e.getStatusCode().value();
-            if (statut == 401 || statut == 403) {
+            if (statut == 401) {
                 // L'hôtel refuse le secret de l'agence : c'est l'agence qui est mal configurée,
                 // pas son client qui doit s'authentifier. On ne relaie pas ce code : ce sera un 502.
                 throw new HotelEnPanne(nom, "identifiants de l'agence refusés (" + statut + ")");
             }
+            // 403 n'est pas une panne : l'agence est reconnue, mais la réservation est à une autre agence.
             if (e.getStatusCode().is5xxServerError()) {
                 throw new HotelEnPanne(nom, "a répondu " + statut + " (" + detail(e) + ")");
             }
@@ -181,11 +215,17 @@ public class ClientHotel implements Hotel {
                 o.nbrPersonne(), o.nbrEtoiles(), o.prix(), o.photo());
     }
 
-    private Reservation versDomaine(ReservationHotel r) {
-        return new Reservation(r.reference(), r.offreId(), nom, r.client(), r.arrivee(), r.depart(), r.statut());
+    /** Le corps et l'ETag : la version vit dans l'en-tête, pas dans la représentation. */
+    private Reservation versDomaine(ResponseEntity<ReservationHotel> reponse) {
+        ReservationHotel r = reponse.getBody();
+        return new Reservation(r.reference(), r.offreId(), nom, r.client(), r.arrivee(), r.depart(), r.statut(),
+                reponse.getHeaders().getETag());
     }
 
     record DemandeHotel(String offreId, String client, LocalDate arrivee, LocalDate depart) {
+    }
+
+    record ModificationHotel(String client, LocalDate arrivee, LocalDate depart) {
     }
 
     record ReservationHotel(String reference, String offreId, String client,

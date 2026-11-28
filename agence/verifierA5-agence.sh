@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Démontre A5.2.3 côté agence : la clé d'idempotence traverse l'agence jusqu'à l'hôtel.
 # curl joue le rôle du comparateur. Prérequis : hôtel sur 8101 et agence sur 8201,
-# tous deux FRAÎCHEMENT redémarrés (les réservations de l'hôtel sont en mémoire).
+# tous deux FRAÎCHEMENT redémarrés, l'hôtel avec --spring.profiles.active=memoire (depuis A8 il persiste en H2).
 # Depuis A6, l'agence publie des références préfixées par l'hôtel : peyrou-R-XXXX chez elle, R-XXXX chez l'hôtel.
 # Usage, depuis agence/ : bash verifierA5-agence.sh
 

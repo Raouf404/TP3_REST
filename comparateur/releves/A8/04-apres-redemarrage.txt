@@ -1,0 +1,35 @@
+$ java -jar target/comparateur.jar   (saisies réaffichées après chaque invite)
+
+
+Comparateur — agences interrogées : voyagessud, evasionplus
+
+1. Rechercher et comparer des offres
+2. Consulter une offre de la dernière recherche
+3. Réserver une offre de la dernière recherche
+4. Rejouer la dernière demande de réservation (même demande, sans doublon)
+5. Retrouver une réservation (puis la modifier ou l'annuler)
+0. Quitter
+Choix : 5
+  1. voyagessud
+  2. evasionplus
+Agence (1 à 2) : 1
+Référence : antigone-R-5B1200AC
+Réservation antigone-R-5B1200AC (agence voyagessud, hôtel antigone)
+  Ada King, offre antigone-1, du 2026-12-05 au 2026-12-09 — CONFIRMEE
+1. Modifier   2. Annuler   0. Retour au menu
+Choix : 2
+Annuler antigone-R-5B1200AC ? (o/n) : o
+Réservation annulée.
+Réservation antigone-R-5B1200AC (agence voyagessud, hôtel antigone)
+  Ada King, offre antigone-1, du 2026-12-05 au 2026-12-09 — ANNULEE
+1. Modifier   2. Annuler   0. Retour au menu
+Choix : 0
+
+1. Rechercher et comparer des offres
+2. Consulter une offre de la dernière recherche
+3. Réserver une offre de la dernière recherche
+4. Rejouer la dernière demande de réservation (même demande, sans doublon)
+5. Retrouver une réservation (puis la modifier ou l'annuler)
+0. Quitter
+Choix : 0
+Au revoir.

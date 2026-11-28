@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Vérifie l'étape A5 et enregistre chaque échange dans releves/A5/.
-# À lancer sur un hôtel qui vient de (re)démarrer.
+# À lancer sur un hôtel qui vient de (re)démarrer, sur une base vide : depuis A8 l'hôtel persiste en H2,
+# lancez-le donc avec --spring.profiles.active=memoire (le comportement de A3 à A7).
 # Usage : bash verifierA5.sh 8101
 
 PORT=${1:-8101}

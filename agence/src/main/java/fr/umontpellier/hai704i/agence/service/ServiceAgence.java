@@ -93,6 +93,17 @@ public class ServiceAgence {
         return new ResultatReservation(publiee(r.reservation()), r.creee());
     }
 
+    /** La version (ETag) est relayée telle quelle : c'est l'hôtel qui juge si elle est périmée. */
+    public Reservation modifierReservation(String reference, String version, String client,
+                                           LocalDate arrivee, LocalDate depart) {
+        Hotel hotel = hotelDe(reference, "aucune réservation de référence " + reference);
+        return publiee(hotel.modifierReservation(local(reference), version, client, arrivee, depart));
+    }
+
+    public void annulerReservation(String reference) {
+        hotelDe(reference, "aucune réservation de référence " + reference).annulerReservation(local(reference));
+    }
+
     public Reservation consulterReservation(String reference) {
         Hotel hotel = hotelDe(reference, "aucune réservation de référence " + reference);
         return publiee(hotel.consulterReservation(local(reference)));
@@ -120,6 +131,6 @@ public class ServiceAgence {
     }
     private static Reservation publiee(Reservation r) {
         return new Reservation(r.hotel() + SEPARATEUR + r.reference(), r.hotel() + SEPARATEUR + r.offreId(),
-                r.hotel(), r.client(), r.arrivee(), r.depart(), r.statut());
+                r.hotel(), r.client(), r.arrivee(), r.depart(), r.statut(), r.version());
     }
 }
