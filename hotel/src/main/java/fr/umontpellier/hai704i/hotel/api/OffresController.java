@@ -22,6 +22,9 @@ import fr.umontpellier.hai704i.hotel.api.vue.PageVue;
 import fr.umontpellier.hai704i.hotel.domaine.Offre;
 import fr.umontpellier.hai704i.hotel.service.ServiceOffre;
 import fr.umontpellier.hai704i.hotel.domaine.exceptions.CriteresInvalides;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.headers.Header;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 
 @RestController
 @RequestMapping("/api/v1/offres")
@@ -38,6 +41,9 @@ public class OffresController {
     }
 
     /** GET /api/v1/offres?ville=&arrivee=&depart=&personnes=&page=&taille= */
+    @Operation(summary = "Rechercher des offres (filtres facultatifs, paginé)")
+    @ApiResponse(responseCode = "200", description = "Les offres qui correspondent, sous enveloppe paginée")
+    @ApiResponse(responseCode = "400", description = "Critères invalides : date illisible, départ avant l'arrivée, page négative...")
     @GetMapping
     public PageVue<OffreVue> rechercher(
             @RequestParam(required = false) String ville,
@@ -62,6 +68,9 @@ public class OffresController {
     }
 
     /** GET /api/v1/offres/{id} : 200, ou 404 si l'offre est inconnue. */
+    @Operation(summary = "Consulter une offre")
+    @ApiResponse(responseCode = "200", description = "L'offre")
+    @ApiResponse(responseCode = "404", description = "Aucune offre de cet identifiant")
     @GetMapping("/{id}")
     public OffreVue consulter(@PathVariable String id) {
         return OffreVue.depuis(service.consulter(id), base());
@@ -74,6 +83,13 @@ public class OffresController {
      * Cache-Control : la photo est publique et ne change presque jamais ; une heure de fraîcheur
      * borne le temps où un client peut garder une ancienne photo, ensuite il revalide par l'ETag.
      */
+    @Operation(summary = "La photo de la chambre (sous-ressource binaire)")
+    @ApiResponse(responseCode = "200", description = "La photo en JPEG",
+            headers = {@Header(name = "ETag", description = "Empreinte des octets"),
+                       @Header(name = "Cache-Control", description = "max-age=3600, public")})
+    @ApiResponse(responseCode = "304", description = "If-None-Match égal à l'ETag : pas de corps")
+    @ApiResponse(responseCode = "404", description = "Offre inconnue, ou offre sans photo")
+    @ApiResponse(responseCode = "406", description = "Accept n'admet pas image/jpeg")
     @GetMapping(value = "/{id}/photo", produces = MediaType.IMAGE_JPEG_VALUE)
     public ResponseEntity<byte[]> photo(@PathVariable String id) {
         byte[] octets = service.photo(id);

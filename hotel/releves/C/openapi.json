@@ -1,0 +1,792 @@
+{
+    "openapi": "3.1.0",
+    "info": {
+        "title": "API d'un h\u00f4tel",
+        "description": "Offres publiques ; r\u00e9servations r\u00e9serv\u00e9es aux agences authentifi\u00e9es.",
+        "version": "v1"
+    },
+    "servers": [
+        {
+            "url": "http://localhost:8101",
+            "description": "Generated server url"
+        }
+    ],
+    "paths": {
+        "/api/v1/reservations": {
+            "post": {
+                "tags": [
+                    "reservations-controller"
+                ],
+                "summary": "R\u00e9server une offre (idempotent avec Idempotency-Key)",
+                "operationId": "reserver",
+                "parameters": [
+                    {
+                        "name": "Idempotency-Key",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DemandeReservation"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "R\u00e9servation cr\u00e9\u00e9e",
+                        "headers": {
+                            "ETag": {
+                                "style": "simple"
+                            },
+                            "Location": {
+                                "description": "Adresse de la r\u00e9servation",
+                                "style": "simple"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ReservationVue"
+                                }
+                            }
+                        }
+                    },
+                    "200": {
+                        "description": "M\u00eame Idempotency-Key d\u00e9j\u00e0 vue : la r\u00e9servation existante, rien n'est cr\u00e9\u00e9",
+                        "headers": {
+                            "ETag": {
+                                "style": "simple"
+                            },
+                            "Content-Location": {
+                                "style": "simple"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ReservationVue"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "JSON illisible",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetail"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Offre inconnue",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetail"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "Chambre d\u00e9j\u00e0 r\u00e9serv\u00e9e sur une partie du s\u00e9jour",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetail"
+                                }
+                            }
+                        }
+                    },
+                    "415": {
+                        "description": "Corps autre que application/json",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetail"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Champ manquant ou invalide, dates incoh\u00e9rentes ou hors de la p\u00e9riode de l'offre",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetail"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Secret d'agence absent ou erron\u00e9 (WWW-Authenticate: Bearer)",
+                        "headers": {
+                            "WWW-Authenticate": {
+                                "style": "simple"
+                            }
+                        },
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetail"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "agence": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/reservations/{reference}": {
+            "get": {
+                "tags": [
+                    "reservations-controller"
+                ],
+                "summary": "Consulter une r\u00e9servation de l'agence",
+                "operationId": "consulter",
+                "parameters": [
+                    {
+                        "name": "reference",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "La r\u00e9servation",
+                        "headers": {
+                            "ETag": {
+                                "style": "simple"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ReservationVue"
+                                }
+                            }
+                        }
+                    },
+                    "304": {
+                        "description": "If-None-Match \u00e9gal \u00e0 l'ETag : pas de corps"
+                    },
+                    "403": {
+                        "description": "R\u00e9servation d'une autre agence",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetail"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "R\u00e9f\u00e9rence inconnue",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetail"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Secret d'agence absent ou erron\u00e9 (WWW-Authenticate: Bearer)",
+                        "headers": {
+                            "WWW-Authenticate": {
+                                "style": "simple"
+                            }
+                        },
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetail"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "agence": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "reservations-controller"
+                ],
+                "summary": "Annuler une r\u00e9servation (idempotent)",
+                "operationId": "annuler",
+                "parameters": [
+                    {
+                        "name": "reference",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Annul\u00e9e, maintenant ou d\u00e9j\u00e0 auparavant"
+                    },
+                    "403": {
+                        "description": "R\u00e9servation d'une autre agence",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetail"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "R\u00e9f\u00e9rence inconnue",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetail"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Secret d'agence absent ou erron\u00e9 (WWW-Authenticate: Bearer)",
+                        "headers": {
+                            "WWW-Authenticate": {
+                                "style": "simple"
+                            }
+                        },
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetail"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "agence": []
+                    }
+                ]
+            },
+            "patch": {
+                "tags": [
+                    "reservations-controller"
+                ],
+                "summary": "Modifier une r\u00e9servation, \u00e0 condition de partir de sa version courante (If-Match)",
+                "operationId": "modifier",
+                "parameters": [
+                    {
+                        "name": "reference",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "If-Match",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ModificationReservation"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "R\u00e9servation modifi\u00e9e",
+                        "headers": {
+                            "ETag": {
+                                "description": "La nouvelle version",
+                                "style": "simple"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ReservationVue"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "R\u00e9servation d'une autre agence",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetail"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "R\u00e9f\u00e9rence inconnue",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetail"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "R\u00e9servation annul\u00e9e, ou nouvelles dates d\u00e9j\u00e0 prises",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetail"
+                                }
+                            }
+                        }
+                    },
+                    "412": {
+                        "description": "If-Match p\u00e9rim\u00e9 : quelqu'un a modifi\u00e9 entre-temps ; rien n'est \u00e9cras\u00e9",
+                        "headers": {
+                            "ETag": {
+                                "description": "La version courante",
+                                "style": "simple"
+                            }
+                        },
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetail"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Dates incoh\u00e9rentes ou hors p\u00e9riode, client invalide",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetail"
+                                }
+                            }
+                        }
+                    },
+                    "428": {
+                        "description": "If-Match absent",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetail"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Secret d'agence absent ou erron\u00e9 (WWW-Authenticate: Bearer)",
+                        "headers": {
+                            "WWW-Authenticate": {
+                                "style": "simple"
+                            }
+                        },
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetail"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "agence": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/offres": {
+            "get": {
+                "tags": [
+                    "offres-controller"
+                ],
+                "summary": "Rechercher des offres (filtres facultatifs, pagin\u00e9)",
+                "operationId": "rechercher",
+                "parameters": [
+                    {
+                        "name": "ville",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "arrivee",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    },
+                    {
+                        "name": "depart",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    },
+                    {
+                        "name": "personnes",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32"
+                        }
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32",
+                            "default": 0
+                        }
+                    },
+                    {
+                        "name": "taille",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32",
+                            "default": 20
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Les offres qui correspondent, sous enveloppe pagin\u00e9e",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PageVueOffreVue"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Crit\u00e8res invalides : date illisible, d\u00e9part avant l'arriv\u00e9e, page n\u00e9gative...",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetail"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/offres/{id}": {
+            "get": {
+                "tags": [
+                    "offres-controller"
+                ],
+                "summary": "Consulter une offre",
+                "operationId": "consulter_1",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "L'offre",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OffreVue"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Aucune offre de cet identifiant",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetail"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/offres/{id}/photo": {
+            "get": {
+                "tags": [
+                    "offres-controller"
+                ],
+                "summary": "La photo de la chambre (sous-ressource binaire)",
+                "operationId": "photo",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "La photo en JPEG",
+                        "headers": {
+                            "Cache-Control": {
+                                "description": "max-age=3600, public",
+                                "style": "simple"
+                            },
+                            "ETag": {
+                                "description": "Empreinte des octets",
+                                "style": "simple"
+                            }
+                        },
+                        "content": {
+                            "image/jpeg": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "byte"
+                                }
+                            }
+                        }
+                    },
+                    "304": {
+                        "description": "If-None-Match \u00e9gal \u00e0 l'ETag : pas de corps"
+                    },
+                    "404": {
+                        "description": "Offre inconnue, ou offre sans photo",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetail"
+                                }
+                            }
+                        }
+                    },
+                    "406": {
+                        "description": "Accept n'admet pas image/jpeg",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetail"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "DemandeReservation": {
+                "type": "object",
+                "properties": {
+                    "offreId": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "client": {
+                        "type": "string",
+                        "maxLength": 80,
+                        "minLength": 2
+                    },
+                    "arrivee": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "depart": {
+                        "type": "string",
+                        "format": "date"
+                    }
+                },
+                "required": [
+                    "arrivee",
+                    "client",
+                    "depart",
+                    "offreId"
+                ]
+            },
+            "ReservationVue": {
+                "type": "object",
+                "properties": {
+                    "reference": {
+                        "type": "string"
+                    },
+                    "offreId": {
+                        "type": "string"
+                    },
+                    "client": {
+                        "type": "string"
+                    },
+                    "arrivee": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "depart": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "statut": {
+                        "type": "string"
+                    },
+                    "self": {
+                        "type": "string"
+                    },
+                    "offre": {
+                        "type": "string"
+                    }
+                }
+            },
+            "ModificationReservation": {
+                "type": "object",
+                "properties": {
+                    "client": {
+                        "type": "string",
+                        "maxLength": 80,
+                        "minLength": 2
+                    },
+                    "arrivee": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "depart": {
+                        "type": "string",
+                        "format": "date"
+                    }
+                }
+            },
+            "OffreVue": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "ville": {
+                        "type": "string"
+                    },
+                    "dateArrivee": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "dateDepart": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "nbrPersonne": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "nbrEtoiles": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "prix": {
+                        "type": "number"
+                    },
+                    "self": {
+                        "type": "string"
+                    },
+                    "photo": {
+                        "type": "string"
+                    }
+                }
+            },
+            "PageVueOffreVue": {
+                "type": "object",
+                "properties": {
+                    "elements": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/OffreVue"
+                        }
+                    },
+                    "page": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "taille": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "total": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "liens": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "string"
+                        }
+                    }
+                }
+            },
+            "ProblemDetail": {
+                "properties": {
+                    "type": {
+                        "format": "uri"
+                    },
+                    "title": {},
+                    "status": {},
+                    "detail": {},
+                    "instance": {}
+                }
+            }
+        },
+        "securitySchemes": {
+            "agence": {
+                "type": "http",
+                "description": "Le secret de l'agence : Authorization: Bearer <secret>",
+                "scheme": "bearer"
+            }
+        }
+    }
+}

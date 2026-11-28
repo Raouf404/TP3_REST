@@ -1,0 +1,11 @@
+# POST /api/v1/reservations
+$ curl -i -X POST -H Authorization:\ Bearer\ secret-agence-1 -H Content-Type:\ application/json -H Idempotency-Key:\ c-1 -d \{\"offreId\":\"1\"\,\"client\":\"Ada\ Lovelace\"\,\"arrivee\":\"2026-12-05\"\,\"depart\":\"2026-12-08\"\} http://localhost:8101/api/v1/reservations
+
+HTTP/1.1 201 
+Location: http://localhost:8101/api/v1/reservations/R-ABF583F0
+ETag: "v1"
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Sat, 28 Nov 2026 15:41:32 GMT
+
+{"reference":"R-ABF583F0","offreId":"1","client":"Ada Lovelace","arrivee":"2026-12-05","depart":"2026-12-08","statut":"CONFIRMEE","self":"http://localhost:8101/api/v1/reservations/R-ABF583F0","offre":"http://localhost:8101/api/v1/offres/1"}

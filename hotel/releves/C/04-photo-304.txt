@@ -1,0 +1,9 @@
+# GET /api/v1/offres/{id}/photo
+$ curl -i -X GET -H If-None-Match:\ \"378bc9674561933439f310f21252d2ed\" http://localhost:8101/api/v1/offres/1/photo
+
+HTTP/1.1 304 
+Cache-Control: max-age=3600, public
+ETag: "378bc9674561933439f310f21252d2ed"
+Date: Sat, 28 Nov 2026 15:41:32 GMT
+
+

@@ -1,0 +1,9 @@
+# POST /api/v1/reservations
+$ curl -i -X POST -H Authorization:\ Bearer\ secret-agence-1 -H Content-Type:\ application/json -d \{\"offreId\":\"1\"\} http://localhost:8101/api/v1/reservations
+
+HTTP/1.1 422 
+Content-Type: application/problem+json
+Transfer-Encoding: chunked
+Date: Sat, 28 Nov 2026 15:41:32 GMT
+
+{"detail":"Le corps est lisible mais certaines valeurs sont invalides","instance":"/api/v1/reservations","status":422,"title":"Demande invalide","type":"https://hai704i.umontpellier.fr/probleme/demande-invalide","erreurs":["arrivee : obligatoire","client : obligatoire","depart : obligatoire"]}

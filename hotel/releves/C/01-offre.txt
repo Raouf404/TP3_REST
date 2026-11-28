@@ -1,0 +1,9 @@
+# GET /api/v1/offres/{id}
+$ curl -i -X GET http://localhost:8101/api/v1/offres/1
+
+HTTP/1.1 200 
+Content-Type: application/json
+Content-Length: 230
+Date: Sat, 28 Nov 2026 15:41:32 GMT
+
+{"id":"1","ville":"Montpellier","dateArrivee":"2026-12-01","dateDepart":"2026-12-31","nbrPersonne":2,"nbrEtoiles":3,"prix":89.00,"self":"http://localhost:8101/api/v1/offres/1","photo":"http://localhost:8101/api/v1/offres/1/photo"}
