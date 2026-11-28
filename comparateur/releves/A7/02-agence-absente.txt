@@ -1,0 +1,11 @@
+$ java -jar target/comparateur.jar 
+
+
+Recherche : Montpellier, du 2026-12-05 au 2026-12-08, 2 personne(s)
+
+N°  Agence       Offre        Hôtel      Ville        Pers.   Prix/nuit
+1   voyagessud   antigone-1   antigone   Montpellier  2         97.90 €
+2   voyagessud   peyrou-1     peyrou     Montpellier  2         97.90 €
+Agence sans réponse : evasionplus (injoignable (ConnectException))
+Hôtel sans réponse : voyagessud / comedie (injoignable (ConnectException))
+

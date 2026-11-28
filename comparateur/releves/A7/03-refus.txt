@@ -1,0 +1,6 @@
+$ java -jar target/comparateur.jar --comparateur.recherche.arrivee=2026-12-08 --comparateur.recherche.depart=2026-12-05
+
+
+Recherche : Montpellier, du 2026-12-08 au 2026-12-05, 2 personne(s)
+
+REFUS de voyagessud (400) : La date de départ doit être après la date d'arrivée
