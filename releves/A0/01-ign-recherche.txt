@@ -1,0 +1,20 @@
+$ curl -i https://data.geopf.fr/geocodage/search/\?q=montpellier\&limit=1 
+
+HTTP/2 200 
+date: Sun, 29 Nov 2026 22:27:42 GMT
+content-type: application/json; charset=utf-8
+content-length: 491
+x-ratelimit-limit-second: 1
+ratelimit-limit: 50
+vary: Origin
+etag: W/"1eb-mTm82aZaW7XkY0C447C4vpWLBWw"
+strict-transport-security: max-age=31536000; includeSubDomains
+access-control-allow-origin: *
+access-control-allow-credentials: true
+access-control-allow-methods: GET, PUT, POST, DELETE, PATCH, OPTIONS
+access-control-allow-headers: DNT,Keep-Alive,User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Range,Authorization,Content-Disposition,Content-Length,X-Community
+access-control-max-age: 1728000
+x-iplb-request-id: 2EC107D5:937A_91EFC1E7:01BB_6B0CA6DE_4243FE69:2C6F24
+x-iplb-instance: 61218
+
+{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Point","coordinates":[3.87048,43.610476]},"properties":{"label":"Montpellier","score":0.9615745454545455,"id":"34172","type":"municipality","name":"Montpellier","postcode":"34000","citycode":"34172","x":770293.65,"y":6279434.57,"population":310240,"city":"Montpellier","context":"34, Hérault, Occitanie","importance":0.57732,"depcode":"34","municipality":"Montpellier","_type":"address"}}],"query":"montpellier"}

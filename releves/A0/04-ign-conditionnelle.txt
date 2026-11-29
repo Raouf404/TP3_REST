@@ -1,0 +1,18 @@
+$ curl -i -H If-None-Match:\ W/\"1eb-mTm82aZaW7XkY0C447C4vpWLBWw\" https://data.geopf.fr/geocodage/search/\?q=montpellier\&limit=1 
+
+HTTP/2 304 
+date: Sun, 29 Nov 2026 22:27:47 GMT
+x-ratelimit-limit-second: 1
+ratelimit-limit: 50
+vary: Origin
+etag: W/"1eb-mTm82aZaW7XkY0C447C4vpWLBWw"
+strict-transport-security: max-age=31536000; includeSubDomains
+access-control-allow-origin: *
+access-control-allow-credentials: true
+access-control-allow-methods: GET, PUT, POST, DELETE, PATCH, OPTIONS
+access-control-allow-headers: DNT,Keep-Alive,User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Range,Authorization,Content-Disposition,Content-Length,X-Community
+access-control-max-age: 1728000
+x-iplb-request-id: 2EC107D5:A268_91EFC1E7:01BB_6B0CA6E2_4256D63C:253CE7
+x-iplb-instance: 61217
+
+

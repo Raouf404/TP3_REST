@@ -1,0 +1,13 @@
+$ curl -i https://httpbingo.org/status/503 
+
+HTTP/2 503 
+access-control-allow-credentials: true
+access-control-allow-origin: *
+content-type: text/plain; charset=utf-8
+date: Sun, 29 Nov 2026 22:27:51 GMT
+content-length: 0
+server: Fly/9bb2ac9a88 (2026-11-23)
+via: 2 fly.io, 2 fly.io
+fly-request-id: 01M8MPQXVEARYFX1J0VRT67ZFQ-cdg
+
+

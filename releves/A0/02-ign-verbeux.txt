@@ -1,0 +1,83 @@
+$ curl -v https://data.geopf.fr/geocodage/search/\?q=montpellier\&limit=1 
+
+* Host data.geopf.fr:443 was resolved.
+* IPv6: (none)
+* IPv4: x.x.x.x
+*   Trying x.x.x.x:443...
+* ALPN: curl offers h2,http/1.1
+} [5 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Client hello (1):
+} [1568 bytes data]
+* SSL Trust Anchors:
+*   CAfile: /etc/ssl/certs/ca-certificates.crt
+*   CApath: /etc/ssl/certs
+{ [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Server hello (2):
+{ [1210 bytes data]
+* TLSv1.3 (IN), TLS change cipher, Change cipher spec (1):
+{ [1 bytes data]
+* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+{ [19 bytes data]
+* TLSv1.3 (IN), TLS handshake, Certificate (11):
+{ [7123 bytes data]
+* TLSv1.3 (IN), TLS handshake, CERT verify (15):
+{ [392 bytes data]
+* TLSv1.3 (IN), TLS handshake, Finished (20):
+{ [52 bytes data]
+* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+} [1 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Finished (20):
+} [52 bytes data]
+* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519MLKEM768 / RSASSA-PSS
+* ALPN: server accepted h2
+* Server certificate:
+*   subject: serialNumber=180 067 019; jurisdictionC=FR; businessCategory=Government Entity; C=FR; ST=Ile-de-France; O=Institut National de l’Information Géographique et Forestière; organizationIdentifier=NTRFR-180 067 019; CN=data.geopf.fr
+*   start date: Jun 24 00:00:00 2026 GMT
+*   expire date: Jan  8 23:59:59 2027 GMT
+*   issuer: C=ES; O=Sectigo (Europe) SL; CN=Sectigo Qualified Website Authentication CA R39
+*   Certificate level 0: Public key type RSA (3072/128 Bits/secBits), signed using sha256WithRSAEncryption
+*   Certificate level 1: Public key type RSA (3072/128 Bits/secBits), signed using sha384WithRSAEncryption
+*   Certificate level 2: Public key type RSA (4096/152 Bits/secBits), signed using sha384WithRSAEncryption
+*   subjectAltName: "data.geopf.fr" matches cert's "data.geopf.fr"
+* SSL certificate verified via OpenSSL.
+* Established connection to data.geopf.fr (x.x.x.x port 443) from x.x.x.x port 37756 
+* using HTTP/2
+* [HTTP/2] [1] OPENED stream for https://data.geopf.fr/geocodage/search/?q=montpellier&limit=1
+* [HTTP/2] [1] [:method: GET]
+* [HTTP/2] [1] [:scheme: https]
+* [HTTP/2] [1] [:authority: data.geopf.fr]
+* [HTTP/2] [1] [:path: /geocodage/search/?q=montpellier&limit=1]
+* [HTTP/2] [1] [user-agent: curl/8.18.0]
+* [HTTP/2] [1] [accept: */*]
+} [5 bytes data]
+> GET /geocodage/search/?q=montpellier&limit=1 HTTP/2
+> Host: data.geopf.fr
+> User-Agent: curl/8.18.0
+> Accept: */*
+> 
+* Request completely sent off
+} [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [57 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [57 bytes data]
+< HTTP/2 200 
+< date: Sun, 29 Nov 2026 22:27:44 GMT
+< content-type: application/json; charset=utf-8
+< content-length: 491
+< x-ratelimit-limit-second: 1
+< ratelimit-limit: 50
+< vary: Origin
+< etag: W/"1eb-mTm82aZaW7XkY0C447C4vpWLBWw"
+< strict-transport-security: max-age=31536000; includeSubDomains
+< access-control-allow-origin: *
+< access-control-allow-credentials: true
+< access-control-allow-methods: GET, PUT, POST, DELETE, PATCH, OPTIONS
+< access-control-allow-headers: DNT,Keep-Alive,User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Range,Authorization,Content-Disposition,Content-Length,X-Community
+< access-control-max-age: 1728000
+< x-iplb-request-id: 2EC107D5:937C_91EFC1E7:01BB_6B0CA6DF_4256C6AE:253CE7
+< x-iplb-instance: 61217
+< 
+{ [491 bytes data]
+* Connection #0 to host data.geopf.fr:443 left intact
+{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Point","coordinates":[3.87048,43.610476]},"properties":{"label":"Montpellier","score":0.9615745454545455,"id":"34172","type":"municipality","name":"Montpellier","postcode":"34000","citycode":"34172","x":770293.65,"y":6279434.57,"population":310240,"city":"Montpellier","context":"34, Hérault, Occitanie","importance":0.57732,"depcode":"34","municipality":"Montpellier","_type":"address"}}],"query":"montpellier"}

@@ -1,0 +1,60 @@
+$ curl -i -X PUT -H Content-Type:\ application/json -d \{\"client\":\"Ada\"\} https://httpbingo.org/put 
+
+HTTP/2 200 
+access-control-allow-credentials: true
+access-control-allow-origin: *
+content-type: application/json; charset=utf-8
+date: Sun, 29 Nov 2026 22:27:49 GMT
+content-length: 753
+server: Fly/9bb2ac9a88 (2026-11-23)
+via: 2 fly.io, 2 fly.io
+fly-request-id: 01M8MPQW8BC3A2ZMCDVA8KKTX8-cdg
+
+{
+  "args": {},
+  "headers": {
+    "Accept": [
+      "*/*"
+    ],
+    "Content-Length": [
+      "16"
+    ],
+    "Content-Type": [
+      "application/json"
+    ],
+    "Host": [
+      "httpbingo.org"
+    ],
+    "User-Agent": [
+      "curl/8.18.0"
+    ],
+    "Via": [
+      "2 fly.io, 2 fly.io"
+    ],
+    "X-Forwarded-For": [
+      "x.x.x.x, x.x.x.x"
+    ],
+    "X-Forwarded-Port": [
+      "443"
+    ],
+    "X-Forwarded-Proto": [
+      "https"
+    ],
+    "X-Forwarded-Ssl": [
+      "on"
+    ],
+    "X-Request-Start": [
+      "t=1795991269643162"
+    ]
+  },
+  "method": "PUT",
+  "origin": "x.x.x.x",
+  "url": "https://httpbingo.org/put",
+  "data": "{\"client\":\"Ada\"}",
+  "files": {},
+  "form": {},
+  "json": {
+    "client": "Ada"
+  }
+}
+

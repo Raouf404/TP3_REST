@@ -1,0 +1,18 @@
+HTTP/2 400
+date: Mon, 09 Nov 2026 09:12:50 GMT
+content-type: application/json; charset=utf-8
+content-length: 76
+x-ratelimit-limit-second: 1
+ratelimit-limit: 50
+vary: Origin
+etag: W/"4c-RCPcfKnX/Y3wDALsixZTqsDBH+U"
+strict-transport-security: max-age=31536000; includeSubDomains
+access-control-allow-origin: *
+access-control-allow-credentials: true
+access-control-allow-methods: GET, PUT, POST, DELETE, PATCH, OPTIONS
+access-control-allow-headers: DNT,Keep-Alive,User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Range,Authorization,Content-Disposition,Content-Length,X-Community
+access-control-max-age: 1728000
+x-iplb-request-id: C2D6A11D:294D_91EFC1E7:01BB_6AF18E92_3C5D33B3:253CE7
+x-iplb-instance: 61217
+
+{"code":400,"message":"Failed parsing query","detail":["q: required param"]}
